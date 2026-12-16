@@ -123,3 +123,19 @@
  .project-file,.big-folder,.folder-shape,.folder-shape img{transition:none}
  .project-folder:is(.highlight,:focus-visible) .folder-shape img{transform:none}
 }
+/* Seven projects */
+.project-folder.magic{--x:50%;--y:84%;--lean:2deg;--photo:-4deg}
+.project-folder.magic img{object-position:66% 45%}
+.project-folder.waiting{--x:22%}
+.project-folder.dream{--x:78%}
+.work-title p{top:calc(50% - 34cqh);font-size:clamp(14px,2.4cqh,25px)}
+@media(max-aspect-ratio:11/10),(max-width:870px){
+ .project-folder.magic{--y:82%}
+ .project-folder:is(.waiting,.dream,.magic){--w:min(15.5cqw,16cqh);--y:84%}
+}
+@media(max-width:680px){
+ .project-folder:is(.waiting,.dream,.magic){--w:min(21cqw,14cqh);--y:86%;width:31.5%}
+ .project-folder.waiting{--x:16.5%}
+ .project-folder.dream{--x:83.5%}
+ .work-title p{top:calc(50% + 31cqh);font-size:clamp(14px,3.8vw,18px)}
+}

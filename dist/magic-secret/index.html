@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAGIC SECRET · 悬挂式工位隐私罩 — Zoe Liu</title>
+<meta name="description" content="刘润佳的办公产品与交互设计。扫码选择工位，让一段短暂的独处从头顶来到身边。">
+<meta name="theme-color" content="#edf2f8"><link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mini.css">
+<script defer src="app.js"></script><script defer src="lighting.js"></script><script defer src="assets/offline.js"></script><script defer src="mini.js"></script>
+</head><body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4.8Q6 3 7.7 4L20 11Q21.6 12 20 13L7.7 20Q6 21 6 19z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" d="m4 4 16 16M4 20 20 4"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+</defs></svg>
+<a class="skip" href="#insight">跳至设计洞察</a>
+<header class="mast">
+<a class="brand" href="../index.html#work" aria-label="返回 Zoe Liu 作品集"><b>ZL<sup>®</sup></b><span>↖ 返回作品集</span></a>
+<nav id="nav" aria-label="项目章节"><a href="#overview" aria-current="location">项目概览</a><a href="#insight">设计洞察</a><a href="#design">产品设计</a><a href="#motion">运行方式</a><a href="#experience">UI 设计</a><a href="#demo">交互体验</a></nav>
+<a class="contact" href="mailto:liurunjia09@163.com">联系我<svg class="ne"><use href="#arrow"/></svg></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="章节导航"><i></i><i></i></button><div id="read"></div>
+</header>
+<main>
+<section id="overview" class="hero">
+ <h1 class="sr-only">MAGIC SECRET · 悬挂式工位隐私罩</h1>
+ <video id="trailer" class="trailer" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto" src="assets/premiere.mp4" aria-label="MAGIC SECRET 产品短片，包含扫码、工位选择、调光、滑动、降下和归位流程"></video>
+ <div class="filmbar"><button id="toggleFilm" aria-label="暂停短片"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/></svg></button><time>00:00</time><input type="range" aria-label="短片进度" id="seek" min="0" max="42" step=".05" value="0"><time>00:42</time>
+ <button id="volume" aria-label="开启声音"></button><button id="full" aria-label="全屏"><svg><use href="#expand"/></svg></button></div>
+</section>
+<section id="insight" class="wrap">
+ <div class="intro"><div class="kicker">01 <i></i> DESIGN INSIGHT</div>
+ <div><h2>在「内卷」和「躺平」之间，<br>能不能先暂停一下？</h2>
+ <p>人为什么会在拼命追赶和彻底退出之间摇摆？带着这个问题，我从「反内卷」的讨论读到个人的生活选择。整理共情地图时，我发现，几个人说起要停下来，接着谈的却都是想怎样安排自己的时间。</p></div></div>
+ <div class="case-notes">
+ <article><span>01　/　24 岁</span><h3>想要一个完整的周末</h3><p>一周只休一天，他感到喘不过气，工作不到一年就选择了离职。他打算在家附近再找份工作，希望能有双休。</p></article>
+ <article><span>02　/　23 岁</span><h3>回家以后，还在画画</h3><p>考试失利后，她回到家里。看起来停下来的那段时间，她仍在画画、做手工，也在准备下一次考试。</p></article>
+ <article><span>03　/　36 岁</span><h3>换一种安排时间的方式</h3><p>在深圳经历了六年高强度工作，他回到小镇养羊。生活里依然有忙碌的部分，变化在于一天的节奏可以由自己决定。</p></article>
+ </div>
+ <div class="source-line">研究手记　/　前期共情地图中的三个个案，内容经概括。它们帮助我提出问题，不能代表所有职场人。</div>
+ <div class="need"><img src="assets/before.webp" loading="lazy" alt="开放长桌旁，有人继续讨论，有人低头整理记录">
+ <div><span class="minihead">从人群到场景　/　为什么选开放工位</span>
+ <h3>事情做完了，<br>周围的人还在忙。</h3>
+ <p>我把学生和上班族放在一起比较。学生看到同伴学会了新技能，担心自己落后。办公场景里，一位员工已经做完了当天的任务，领导却因为其他人还在加班，叫住了正准备下班的他。</p>
+ <p>第二个场景让我注意到，坐在一起的人很容易用彼此的动作判断工作状态。在开放工位上，停一会儿也会被看见。于是我把对象收窄到常在协作与独立工作之间切换的上班族，想试试能否让他们在自己的座位上，自然地表达「现在想独处一会儿」。</p></div></div>
+ <div class="journey">
+ <div class="kicker">A DAY AT THE DESK</div>
+ <div class="split"><h3>坐在同一个位置，<br>一天里需要几种距离？</h3><p>我把前期材料中的疲惫感和被注视感放回一张长桌，推演了三个时刻。点选时间，看看桌边的人、光线与视线怎样一起变化。</p></div>
+ <div class="diary"><div class="moments" role="group" aria-label="工位场景推演"><button aria-pressed="true"><b>10:30</b>会后整理</button><button aria-pressed="false"><b>12:45</b>午饭后</button><button aria-pressed="false"><b>13:00</b>回到协作</button></div>
+ <div class="diary-view" aria-live="polite"><div><span id="j-tag">专注　/　减少打断</span><h3 id="j-title">思路刚连起来，邻座叫了我。</h3><p id="j-need">讨论结束后，我要趁记忆还清楚，把几个人的意见理成一份方案。戴上耳机，余光里仍有人来回走动。</p><p id="j-answer">把雾面区域放在坐姿视线的高度，给邻座一个稍后再聊的信号。下缘留空，手仍然可以打字。</p></div>
+ <figure><img src="assets/occupied-v3.webp" alt="在罩下独自工作"><img loading="lazy" src="assets/pause-v3.webp" alt="在熟悉的座位上趴睡" aria-hidden="true"><img loading="lazy" src="assets/before.webp" alt="视线重新打开的长桌" aria-hidden="true"></figure></div></div>
+ </div>
+ <div class="criteria">
+ <div><div class="kicker">DESIGN BRIEF</div><h3>把「暂停」留在手边。</h3><img loading="lazy" src="assets/pause-study.jpg" alt="前期调研中的工位休息情境"></div>
+ <div><p>我在前期研究中记下了三个词，熟悉的环境、柔软的触感和独立的私人空间。对照几种现有做法，才看清它们该怎样落在产品上。</p>
+ <dl><div><dt>留在原位</dt><dd>独立休息舱要占用地面，人也得离开座位。我想保留熟悉的桌椅，把设备收在桌子上方。</dd></div>
+ <div><dt>留出边界</dt><dd>耳机处理声音，隔板挡住部分视线。我把二者放进同一个罩体，靠近人的灯罩用柔软的硅胶，灯光随休息或工作调整。</dd></div>
+ <div><dt>随时回来</dt><dd>固定隔板也会挡住下一场讨论。借鉴可收起的桌屏，给每次独处设一个结束时间，也把提前结束的权利留给本人。</dd></div></dl></div>
+ </div>
+</section>
+
+<section id="design">
+ <div class="wrap top"><div class="kicker">02 <i></i> PRODUCT DESIGN</div>
+ <div class="split"><h2>让空间来到座位上。</h2><p>一只从天花板垂下的半透明罩体围住头肩。它遮去周围一部分视线，桌面和座椅仍留在原处。隔壁的人可以继续工作。</p></div>
+ <figure class="side-study"><img src="assets/ms/office.webp" alt="沿长桌看过去，近侧的罩体降至肩部，远侧的罩体悬在上方" loading="lazy"><figcaption><span class="kicker">SIDE VIEW</span><h3>坐下时的视线</h3><p>从长桌一端望过去，罩内的人只留下模糊的轮廓。灯光落在桌面上，罩沿与桌面之间留出空隙，双手仍能伸到键盘前。</p></figcaption></figure></div>
+ <figure class="scene">
+  <img loading="lazy" src="assets/occupied-v3.webp" alt="滑座下的吊杆垂直对准罩顶，使用者坐在长桌直边前，身后留有退椅空间"><img loading="lazy" src="assets/pause-v3.webp" alt="同一工位上，使用者趴在桌面小睡，桌腿位于长桌两端" aria-hidden="true">
+  <figcaption><div class="scene-copy" aria-live="polite"><h3 id="scene-title">独自整理思路</h3><p id="scene-sub">保留桌面照明，减少余光里的干扰。</p></div>
+  <div class="switch" data-index="0" role="group" aria-label="切换使用场景"><button aria-pressed="true">专注办公</button><button aria-pressed="false">午间小憩</button></div></figcaption>
+ </figure>
+ <div class="wrap product-points">
+  <div class="kicker">FORM &amp; FUNCTION</div>
+  <div class="split"><h2>从吊轨，到耳边。</h2><p>让一只罩子在不同座位之间移动，要先解决它怎么悬挂、降下后遮住哪里，以及里面的人看到什么、听到什么。</p></div>
+  <div class="product-main">
+   <figure class="blueprint"><img src="assets/suspension-v3.webp" alt="悬挂式隐私罩，滑座与吊杆连接浅灰蓝的三角切面罩顶，下缘为连续雾面" loading="lazy"></figure>
+   <div class="point-list">
+    <article><img src="assets/ms/mount.webp" alt="吊轨滑座与罩顶连接件" loading="lazy"><div><h3>悬挂连接</h3><p>滑座沿天花板轨道横移。到达工位正上方后，伸缩吊杆带动罩体垂直降下，围住坐姿下的头部和肩膀。</p></div></article>
+    <article><img src="assets/ms/top.webp" alt="罩顶环绕式的三角切面" loading="lazy"><div><h3>主动降噪</h3><p>罩内麦克风采集环境声，控制器分析后，由扬声器发出反相信号，尝试在耳边抵消空调等持续低频声。开放下缘仍会漏声，实际降噪范围需要样机验证。</p></div></article>
+    <article><img src="assets/ms/inside.webp" alt="从下方看到罩内的圆形灯具" loading="lazy"><div><h3>硅胶灯罩</h3><p>罩内灯具的外壳选用柔软的硅胶，柔化光线。伸手或起身时偶然碰到灯罩，接触面也能保留柔软的触感。</p></div></article>
+    <article><img src="assets/ms/parked.webp" alt="罩体回到办公桌边缘的停靠位" loading="lazy"><div><h3>桌端收纳</h3><p>结束使用后，罩体先抬高，再沿轨道移到桌端上方。正对面的视线重新打开，桌边的通道也留给来往的人。</p></div></article>
+   </div>
+  </div>
+  <div class="materials">
+   <figure><img src="assets/detail.webp" loading="lazy" alt="罩顶通透的三角切面"><figcaption>01　切面向下逐渐放大，在视线高度过渡到连续雾面。</figcaption></figure>
+   <figure><img src="assets/rail.webp" loading="lazy" alt="轨道下方的滑座和伸缩吊杆"><figcaption>02　滑座负责水平定位，吊杆负责垂直升降。</figcaption></figure>
+  </div>
+ </div>
+ <div class="lightlab" aria-label="交互式灯光预览">
+  <div class="light-view"><div class="lights-pair">
+  <figure><img loading="lazy" src="assets/ms/unlit.webp" alt="灯光关闭时的罩体和座椅"><figcaption>关闭</figcaption></figure>
+  <figure><div class="light-state"><img id="modeImage" src="assets/ms/calm.webp" alt="平缓模式工位效果"><div class="wash"></div></div><figcaption id="modeName">平缓模式</figcaption></figure>
+ </div><div class="tri-ribbon" aria-hidden="true"></div></div>
+  <div class="tuner">
+   <div class="kicker">LIGHTING STUDY</div>
+   <h3>此刻，想要什么样的光？</h3>
+   <div class="choices" role="group" aria-label="选择灯光模式"><button aria-pressed="true">平缓</button><button aria-pressed="false">睡眠</button><button aria-pressed="false">护眼</button><button aria-pressed="false">自定义</button></div>
+   <p id="light-copy" aria-live="polite">暂时放下手边的事。亮度固定在 50%，冷暖由你决定。</p>
+   <label for="lum">亮度　<small>弱 — 强</small><output for="lum">50%</output></label>
+   <input id="lum" min="0" max="100" type="range" value="50" disabled>
+   <label for="warmth">冷暖　<small>冷 — 暖</small><output for="warmth">47%</output></label>
+   <input id="warmth" min="0" max="100" type="range" value="47">
+  </div>
+ </div>
+</section>
+<section id="motion" class="cool">
+ <div class="wrap"><div class="kicker">03 <i></i> HOW IT WORKS</div>
+ <div class="split"><h2>两排，六个工位。<br>每排共用一只罩。</h2><p>为了让桌面上方少挂几只罩，我把六个工位分成两排，每排用一条轨道服务三个人。代价是同排的人需要等待。比如 A2 正在休息，A1 和 A3 暂时无法呼叫，B 排仍可独立使用。</p></div>
+ <div class="scenepair">
+  <figure><img src="assets/ms/desk.webp" alt="双排工位正视图，两只罩体分别悬在各自的轨道上" loading="lazy"><figcaption><b>待机</b><span>两只罩体停在桌端，长桌保持开放。</span></figcaption></figure>
+  <figure><img src="assets/ms/room.webp" alt="斜侧视图，近处罩体为使用状态，远处罩体悬在高位" loading="lazy"><figcaption><b>使用中</b><span>一排降下，另一排仍然待机。</span></figcaption></figure>
+ </div>
+ <div class="motionhead"><h3>一次呼叫，两个方向的移动。</h3><span>01 — 04</span></div>
+ <div class="mechanism">
+ <video id="travel" preload="metadata" playsinline muted poster="assets/park.jpg" aria-label="六座长桌上方的两台设备，前排罩体先横移再下降，随后升起归位"><source src="assets/travel.mp4" type="video/mp4"></video>
+ <button class="round" id="transport" aria-label="播放运行示意"><svg><use href="#play"/></svg></button><div id="progress"></div>
+ </div>
+ <div class="steps" aria-label="查看各阶段的三维位置">
+  <button aria-pressed="true"><span>01</span><b>桌端待机</b><small>扫桌面码，确认所在工位。</small></button>
+  <button aria-pressed="false"><span>02</span><b>高位横移</b><small>选好模式，滑座沿轨道对准工位。</small></button>
+  <button aria-pressed="false"><span>03</span><b>垂直降下</b><small>罩体停在桌面上方，开始计时。</small></button>
+  <button aria-pressed="false"><span>04</span><b>升起归位</b><small>到时或主动结束，先抬升再返回桌端。</small></button>
+ </div>
+ <p class="fine">三维运动示意采用加速演示。实际安装前还需验证层高、桌面净空、遇阻停止和紧急抬升。</p>
+ </div>
+</section>
+<section id="experience">
+ <div class="wrap top">
+ <div class="kicker">04 <i></i> UI DESIGN</div>
+ <div class="split"><h2>同一个 MS 小程序，<br>从选座到共用。</h2><p>我最初用八格座位图回答「我坐在哪里」。把它放进两排三座的长桌，才发现还有个关键问题。即使我的座位空着，隔壁也可能正在用这排唯一的罩。于是我保留了原来的扫码和调光入口，把六座共享规则放回同一个小程序。</p></div>
+ <div class="reason"><h3>为什么用小程序？</h3><p>隐私罩平时停在桌端，坐在中间的人够不到它。桌边的二维码可以同时打开控制台、带入工位号。临时换座时再扫一次就能用，访客也无需下载或注册。手机还能显示同排的等待时间，省去起身查看或打断同事的麻烦。</p></div><div class="visual-grid">
+  <div class="signature"><img src="assets/ms/logo.webp" alt="灰色拱形轮廓下，一个带投影的橙色三角形"><div class="tri-ribbon" aria-hidden="true"></div><h3>把罩子的轮廓，收进一个图标。</h3><p>拱线取自罩体的侧影，三角形呼应上方的切面。我把这枚图标留在底部正中，作为控制台的固定入口。杏橙色三角下方一层浅影，让它像是悬在桌面上。</p></div>
+  <img class="scanDesk" src="assets/scan.webp" alt="打开小程序扫描 A2 工位码" loading="lazy">
+ </div></div>
+ <div id="archive" class="ui-show">
+ <div class="show-head"><span>早期 UI 稿</span><span>点击查看对应的新版交互</span></div>
+ <div class="phones"><button data-jump="home"><span class="slab"><img src="assets/ui/10.webp" alt="工位首页" loading="lazy"></span><span>工位首页<svg class="se"><use href="#arrow"/></svg></span></button><button data-jump="scan"><span class="slab"><img src="assets/ui/12.webp" alt="扫一扫" loading="lazy"></span><span>扫一扫<svg class="se"><use href="#arrow"/></svg></span></button><button data-jump="modes"><span class="slab"><img src="assets/ui/17.webp" alt="灯光控制" loading="lazy"></span><span>灯光控制<svg class="se"><use href="#arrow"/></svg></span></button><button data-jump="profile"><span class="slab"><img src="assets/ui/4.webp" alt="个人中心" loading="lazy"></span><span>个人中心<svg class="se"><use href="#arrow"/></svg></span></button></div></div>
+ <div class="wrap demohead">
+<div class="kicker">INTERFACE ITERATION</div>
+<div class="split"><h3>改掉八格之后，<br>还有哪些事要说清楚？</h3><p>我按一次午休的顺序重新排了界面。刚坐下，要知道能不能用。准备休息，要知道灯会有多亮。有人来找，要能马上结束。首页的健康指南和公司介绍因此移到了「我的」。</p></div>
+<div class="evolve">
+<article><div class="seat-sketch" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>座位空着 ≠ 罩可用</h3><p>每排三座共用一条轨道。把占用状态写在整排上，显示预计等待时间，空闲时只提醒，不自动降下。</p></article>
+<article><div class="tone-sketch" aria-hidden="true"><i></i></div><h3>先看效果，再呼叫</h3><p>保留平缓、睡眠、护眼和自定义四种调光方式。把时长放在同一屏，呼叫前再核对座位和桌面净空。</p></article>
+<article><div class="rail-sketch" aria-hidden="true"><i></i></div><h3>结束之后，还有归位</h3><p>在一张状态页上显示横移、下降、计时和归位。提前结束时，先抬升再横移，直到回到桌端才提示可用。</p></article>
+</div>
+<div class="kicker">05 <i></i> INTERACTIVE PROTOTYPE</div><div class="split"><h2>给自己十五分钟。</h2><p>在 MS 小程序里模拟扫一下 A2 的桌码，选择睡眠模式，再确认呼叫。留意手机里的进度和长桌上方的罩子，它们会同步变化。</p></div></div>
+<div class="lab" id="demo"><div class="lab-grid">
+
+ <div class="sim"><div class="lab-title"><div><span class="kicker">LIVE DEMO</span><h3>在 A2 呼叫隐私罩</h3></div><button id="reset">重新体验 <span aria-hidden="true">↺</span></button></div>
+ <div class="space"><canvas id="model" aria-label="配合小程序工位选择变化的两排工位三维示意图"></canvas><img id="fallback" src="assets/park.jpg" alt="工位运行示意"><span id="deskTag"></span></div>
+ <div class="status"><span class="signal"></span><b id="phase" aria-live="polite">桌端待机</b><span id="hint">扫码或选择所在座位</span></div>
+ <p class="fine">交互原型　/　扫码、账号与设备均为本地模拟，无需摄像头。计时每秒代表 1 分钟。也可以点选 B 排，试试同排有人使用时的提醒。</p>
+ </div>
+ <div class="demo-device"><div id="msPhone" class="phone"><div class="ms-window" id="msScreen"></div></div></div></div></div></section>
+<section class="wrap next"><div class="kicker">NEXT TEST</div><div class="split"><h3>降下之后，真的更自在吗？</h3><p>下一步，我想让两位同事分别坐在罩内和邻座，交换角色体验一次午休。先看罩内的人会不会觉得更显眼，再问邻座何时会选择打断。最后让两个人同时呼叫同一排的罩，观察他们能否理解等待原因、找到结束入口。只有两边都感到自然，这个暂停键才有意义。</p></div></section>
+</main>
+<footer><div><img src="assets/mark.svg" alt=""><b>MAGIC SECRET</b></div><span>产品与交互设计　/　刘润佳 Zoe Liu</span><a href="../index.html#work">↖ 返回作品集</a><a href="#overview">返回顶部<svg class="up"><use href="#arrow"/></svg></a></footer>
+</body></html>
