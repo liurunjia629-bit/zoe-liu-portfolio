@@ -49,12 +49,19 @@ output{font:12px/1 monospace;width:4ch;text-align:right}
 aside{grid-column:1/-1;font-size:11px;letter-spacing:.08em;color:#62666a;margin:0 var(--pad);padding:0 0 24px;min-height:42px}
 nav{border-top:1px solid var(--rule);gap:2vw;padding:clamp(16px,2.7svh,38px) var(--pad);background:#fbfbf9}
 nav>button{border:1px solid var(--rule);flex:none}
-#index{display:grid;grid-template-columns:repeat(7,1fr);width:100%;max-width:1500px;gap:clamp(10px,1.8vw,35px)}
+#index{position:relative;display:grid;grid-template-columns:repeat(7,1fr);width:100%;max-width:1500px;gap:clamp(10px,1.8vw,35px);user-select:none;-webkit-user-select:none;touch-action:pan-y}
 #index button{position:relative;display:flex;align-items:center;flex-direction:column;gap:10px;font-size:clamp(12px,.87vw,18px);min-width:0;font-weight:500}
-#index img{width:100%;max-height:11svh;object-fit:cover;aspect-ratio:1.68;border-radius:7px;transition:transform .35s}
-#index button:hover img{transform:translateY(-3px)}
+#index img{width:100%;max-height:11svh;object-fit:cover;aspect-ratio:1.68;border-radius:7px;transition:transform .38s cubic-bezier(.21,.8,.23,1),box-shadow .35s;pointer-events:none}
+#index button{touch-action:pan-y}
+#index button[aria-current] img{outline:2px solid var(--blue);outline-offset:3px}
+#index.dragging,#index.dragging button{cursor:grabbing}
+#index.dragging{scroll-snap-type:none}
+#index .aim img,#index button:focus-visible img{transform:translateY(-5px) scale(1.09);box-shadow:0 7px 15px -5px #0005}
+@media(hover:hover) and (pointer:fine){
+ #index:not(.dragging) button:hover img{transform:translateY(-7px) scale(1.125);box-shadow:0 11px 21px -8px #0005}
+ #index:not(.dragging) button:hover{z-index:1}
+}
 #index [aria-current]{color:var(--blue);font-weight:700}
-#index [aria-current] img{outline:2px solid var(--blue);outline-offset:3px}
 dialog{margin:0;max-width:none;max-height:none;width:100%;height:100%;border:0;padding:0 3vw;color:white;background:#191a1c}
 dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 body:has(dialog[open]){overflow:hidden}

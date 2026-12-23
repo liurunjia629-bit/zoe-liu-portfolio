@@ -13,7 +13,7 @@ async function decode(bytes) {
     at=(at+a.byteLength+3)&~3
     return a
   }
-  return table.map(([color,delta,count,indexCount])=>{
+  return table.map(([color,delta,count,indexCount,hasAO])=>{
     const axes=take(Int16Array,count*3)
     const p=new Int16Array(count*3)
     for(let j=0;j<3;j++){
@@ -21,41 +21,101 @@ async function decode(bytes) {
       for(let i=0;i<count;i++)p[3*i+j]=x+=axes[j*count+i]
     }
     const n=take(Int8Array,count*3)
+    const occ=hasAO?take(Uint8Array,count):new Uint8Array(count)
     const indices=take(count<65536?Uint16Array:Uint32Array,indexCount)
     for(let i=1;i<indices.length;i++)indices[i]+=indices[i-1]
     const geometry=new T.BufferGeometry()
     geometry.setAttribute('position',new T.BufferAttribute(p,3,true))
     geometry.setAttribute('normal',new T.BufferAttribute(n,3,true))
+    geometry.setAttribute("shade",new T.BufferAttribute(occ,1,true))
     geometry.setIndex(new T.BufferAttribute(indices,1))
     geometry.computeBoundingSphere()
     return {geometry,color,delta:new T.Vector3(...delta)}
   })
 }
-const colors={
- graphite:0x42454b,black:0x24252a,red:0xd41832,rubber:0x28292b,seat:0x352c30,
- lamp:0xffaf70,metal:0xb7bcc1,ice:0x99e0e4,teal:0x026371,white:0xfaf8f1,
- mist:0x819ca6,turquoise:0x3aafbc,coral:0xff4b20,pink:0xff7bc1,indigo:0x6575d8,
- violet:0xaf82ff,plum:0x342949,leaf:0x78814b,olive:0x414734,glass:0xcadbb3,
- pearl:0xe5e4e9,gold:0xe8b863,bronze:0x9f6537,copper:0xce926d,amber:0xfbd3a6
+const finishes={
+ // sRGB, roughness, metallic, optional clearcoat
+ graphite:[0x303541,.29,.78,.22],black:[0x111117,.255,.58,.45],red:[0xed001b,.215,.32,.55],
+ lamp:[0xffb88e,.16,.21,.68],led:[0xec011d,.3,.14,.5],ember:[0xd70019,.37,.5,.46],carbon:[0x881219,.31,.4,.55],
+ rubber:[0x292a30,.58,.08],seat:[0x29272c,.56,.06],metal:[0xcbcace,.205,.94],
+ ice:[0x9cdde1,.57,.02],insole:[0x76b8b9,.81,0],knit:[0xc5dbde,.91,0],
+ lining:[0x97a8a9,.91,0],sueded:[0x778f92,.78,.01],teal:[0x00525e,.63,.02],
+ lace:[0xf2451e,.68,.02],foam:[0xe9ede9,.69,0],turquoise:[0x087482,.53,.05],
+ white:[0xf3eee6,.56,.025],mist:[0x719597,.82,0],coral:[0xe9301f,.36,.06],
+ indigo:[0x5964bd,.4,.3,.2],pink:[0xff6097,.32,.03],plum:[0x211632,.4,.25],
+ fleck:[0x261e38,.36,.24,.46],violet:[0xbd91ff,.34,.14,.45],mint:[0x77e9eb,.45,.04],lemon:[0xffdf50,.44,.06],
+ pearl:[0xe9e6ec,.29,.59,.22],gold:[0xecc47d,.36,.78,.18],bronze:[0xae7349,.28,.79],
+ copper:[0xd79d78,.3,.77,.46],amber:[0xffd9ac,.12,.16,.5],glass:[0xc0ceaa,.16,.26,.39],
+ olive:[0x50513e,.32,.18,.58],leaf:[0x8e9659,.5,.1,.13]
 }
-// A fixed studio with a large window and overhead diffuser, computed once.
+// Soft-box reflections with a dark flag below the horizon and warm side bounce.
 function studio(){
-  const w=512,h=256,data=new Float32Array(w*h*4)
+  const w=768,h=384,data=new Float32Array(w*h*4)
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
     const phi=(j/h-.5)*Math.PI,theta=(i/w-.5)*Math.PI*2
     const x=Math.cos(phi)*Math.cos(theta),y=Math.sin(phi),z=Math.cos(phi)*Math.sin(theta)
-    let v=y<0?.22-.55*y:.30+.25*y
-    if(y>.7&&Math.abs(x)<.6)v=2.8
-    if(y>-.35&&y<.74&&z<-.34&&x<-.52)v=4.5
-    if(y>-.45&&y<.78&&z>.35&&x>.5&&x<.72)v=5.5
-    if(Math.abs(y-.12)<.06&&x>.6)v=2
-    if(y>.15&&x<-.77&&z>.1)v=2.5
-    data.set([v,v,v*1.025,1],(j*w+i)*4)
+    let v=.035+.055*Math.abs(y)+Math.max(0,-y)*.52
+    const box=(u,v,w,h,f)=>Math.min(1,Math.max(0,Math.min(w-Math.abs(u),h-Math.abs(v))/f))
+    if(y>0)v+=2.6*box(x+.18,z+.17,.6,.46,.095)
+    if(x<0){
+      v+=6.8*box(z+.32,y-.31,.21,.48,.028)+3.1*box(z-.25,y-.16,.19,.45,.05)
+    }else{
+      v+=3.6*box(z-.21,y-.14,.106,.64,.032)+2.2*box(z+.6,y-.35,.07,.56,.04)
+    }
+    if(z<0)v+=2*box(x,y-.18,.9,.22,.12)
+    else v+=.54*box(x,y-.35,.84,.36,.21)
+    const temp=.075*x
+    data.set([v*(1-temp),v,v*(1+temp),1],(j*w+i)*4)
   }
   const map=new T.DataTexture(data,w,h,T.RGBAFormat,T.FloatType)
   map.mapping=T.EquirectangularReflectionMapping;map.needsUpdate=true
   return map
 }
+const surfacing={
+  knit:'weave',lining:'weave',sueded:'weave',lace:'weave',insole:'weave',
+  rubber:'tyre',seat:'leather',teal:'grain',foam:'grain',ice:'grain',leaf:'grip',plum:'grain',carbon:'carbon',
+  fleck:'fleck',ember:'ember',glass:'glass',metal:'metal',copper:'metal',gold:'metal',pearl:'metal'
+}
+const textures={
+ weave:
+  'vec2 q = vec2(p.x*1.9+p.z, p.z-p.y*1.2) * 242.; float knit=(sin(q.x + sin(q.y)*.8)*cos(q.y)); base*=.84 + fade*(.28*knit+.32*(noise-.5));',
+ grain:'base*=.97+fade*.24*(noise-.5);',
+ tyre:'base*=.97+fade*(.47*(noise-.5)+.13*sin(520.*p.z+4.*sin(180.*(p.x+p.y))));',
+ carbon:'float streaks=sin(p.x*104.+cos(p.z*129.)*2.+sin(p.x*66.));base*=.44+.39*streaks+fade*.1*noise;',
+ grip:'float rib=atan(p.x,p.z)*46.+p.y*48.;base*=.92+.12*sin(rib)+fade*.1*(noise-.5);',
+ leather:'base*=.92+fade*.35*(noise-.5);',
+ metal:'base*=.97+fade*.10*(noise-.5);',
+ fleck:
+  'vec2 v=p.xz*18.; vec2 c=floor(v); float g=hsh(vec3(c,0)); vec2 r=fract(v)-.5+.29*(vec2(hsh(vec3(c,1.)),hsh(vec3(c,2.)))-.5); float a=dot(r,vec2(cos(g*152.),sin(g*152.))); float b=dot(r,vec2(-sin(g*152.),cos(g*152.))); float speck=(1.-smoothstep(.115,.183,length(vec2(a,b*(1.+g*1.8)))))*step(.53,g);base=mix(base,vec3(.85,.78,.95),speck*.9);',
+ ember:'base*=.68+.32*sin(p.x*104.+cos(p.z*129.)*2.+sin(p.x*66.));',
+ glass:'vec2 g=vec2(atan(p.x,p.z)*6.,p.y*8.);float diamond=abs(fract(g.x+g.y)-.5)+abs(fract(g.x-g.y)-.5);base*=.9+.15*smoothstep(.46,.52,diamond);'
+}
+function finish(name,occlusion){
+  const [color,roughness,metalness,clearcoat=0]=finishes[name]
+  const glass=['glass','amber'].includes(name)
+  const m=new T.MeshPhysicalMaterial({color,side:T.DoubleSide,roughness,metalness,clearcoat,
+    clearcoatRoughness:.18,transparent:glass,depthWrite:!glass,opacity:glass?.065:1,
+    emissive:{lamp:0xff9b6c,led:0xff0022,ember:0xa80a13,red:0x370008,lace:0x590a04,pink:0xe03576,indigo:0x39458d,mint:0x006770,lemon:0xb89703}[name]||0})
+  if(name==='lamp')m.emissiveIntensity=3.2
+  const texture=surfacing[name]||''
+  m.customProgramCacheKey=()=>texture+'-'+glass
+  m.onBeforeCompile=s=>{
+    s.uniforms.uAO=occlusion
+    const vary='varying vec3 vPoint;\nvarying float vShade;\n'
+    s.vertexShader='attribute float shade;\n'+vary+s.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nvPoint=position;vShade=shade;')
+    s.fragmentShader=vary+'uniform float uAO;\nfloat hsh(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}\n'+s.fragmentShader
+      .replace('#include <color_fragment>',
+        '#include <color_fragment>\nvec3 p=vPoint;float fade=1.-smoothstep(.002,.012,length(fwidth(p)));float noise=hsh(floor(p*650.));vec3 base=diffuseColor.rgb;\n'+
+        (textures[texture]||'')+'\ndiffuseColor.rgb=base;')
+      .replace('#include <opaque_fragment>',
+        'outgoingLight*=mix(1.,max(.19,1.-.94*vShade),uAO);\n'+
+        (glass?'diffuseColor.a+=.65*pow(clamp(1.-abs(dot(normal,normalize(vViewPosition))),0.,1.),2.)+min(.39,dot(outgoingLight,vec3(.075)));\n':'')+
+        '#include <opaque_fragment>')
+  }
+  return m
+}
+
 export function makeViewer(host,controls) {
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-2,2,2,-2,.1,30)
@@ -64,11 +124,12 @@ export function makeViewer(host,controls) {
   host.appendChild(renderer.domElement)
   const environment=studio(),pm=new T.PMREMGenerator(renderer)
   const env=pm.fromEquirectangular(environment)
-  scene.environment=env.texture;scene.environmentIntensity=.78
+  scene.environment=env.texture;scene.environmentIntensity=.85
+  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1
   environment.dispose();pm.dispose()
-  const light=new T.DirectionalLight(0xfff7e9,1.18)
+  const light=new T.DirectionalLight(0xfff7e9,1.5)
   light.position.set(-4,6,3)
-  scene.add(light,new T.HemisphereLight(0xf4f7ff,0xfcf4eb,.48))
+  scene.add(light,new T.HemisphereLight(0xf4f7ff,0xfcf4eb,.29))
   const pivot=new T.Group()
   scene.add(pivot)
   const sh=document.createElement('canvas')
@@ -82,18 +143,15 @@ export function makeViewer(host,controls) {
   shadow.position.z=-3
   shadow.renderOrder=-1
   scene.add(shadow)
-  const materials={}
-  function material(name){
-    const metal=['metal','gold','bronze','copper','pearl'].includes(name)
-    const glass=name==='amber'||name==='glass'
-    return materials[name]??=new T.MeshStandardMaterial({
-      color:colors[name],side:T.DoubleSide,
-      roughness:glass?.13:metal?.28:name==='rubber'?.79:.39,
-      metalness:metal?.81:glass?.5:name==='rubber'?.04:.25,
-      transparent:glass,opacity:glass?.33:1,depthWrite:!glass,
-      emissive:name==='lamp'?0xff6329:0
-    })
-  }
+  // Project the wheel contact points as the vehicle turns.
+  const contacts=[-1,1].map(side=>{
+    const spot=shadow.clone()
+    spot.material=shadow.material.clone()
+    scene.add(spot)
+    return {side,spot}
+  })
+  const materials={},ao={value:1}
+  function material(name){return materials[name]??=finish(name,ao)}
   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
   const {slider,split,auto,output}=controls
   let current,frame=0,last=0,turn=false,inView=true,vel=0,parts=[],width=0,height=0,scale=1
@@ -124,6 +182,7 @@ export function makeViewer(host,controls) {
     else if(!pointers.size&&Math.abs(vel)>.004){goal.y+=vel*dt;vel*=Math.exp(-dt*5)}
     rx+=(goal.x-rx)*k;ry+=(goal.y-ry)*k;zoom+=(goal.zoom-zoom)*k
     open+=(goal.open-open)*k
+    ao.value=1-.65*open
     amount+=(1-amount)*k
     const s=scale*zoom*current.fit/(1+open*current.expand)*(1-(1-amount)*.08)
     // Keep world depth small so near/far precision stays constant on large screens.
@@ -137,6 +196,15 @@ export function makeViewer(host,controls) {
     shadow.scale.set(current.ground, .24,1)
     shadow.position.y=-current.h-open*.24
     shadow.material.opacity=(1-open*.8)*clamp(1-Math.abs(rx-current.x)*1.7,0,1)
+    const bike=current.id==='moto',board=current.id==='ride'
+    for(const {side,spot} of contacts){
+      spot.visible=(bike||board)&&rx>-.05&&rx<.95&&open<.94
+      if(!spot.visible)continue
+      spot.scale.set(bike?.51:.46,.083,1)
+      spot.position.set(side*(bike?.746:.916),bike?-.451:-.255,0).applyEuler(pivot.rotation)
+      spot.position.z=-2.98
+      spot.material.opacity=clamp(.94-open,0,1)*clamp(1-Math.abs(rx-current.x)*2,0,1)
+    }
     renderer.render(scene,camera)
     if(turn||(!pointers.size&&Math.abs(vel)>.004)||Math.abs(goal.x-rx)+Math.abs(goal.y-ry)+Math.abs(goal.zoom-zoom)+Math.abs(goal.open-open)+1-amount>.00065)schedule()
   }
@@ -165,6 +233,7 @@ export function makeViewer(host,controls) {
       p.mesh=new T.Mesh(p.geometry,material(p.color))
       pivot.add(p.mesh)
     }
+    renderer.toneMappingExposure=({moto:.93,ride:.91,shoes:.79,pad:.95,audio:.96,cup:.94,scent:.94})[item.id]||.82
     rx=item.x;ry=item.y;zoom=1;open=0;reset()
     if(!reduce.matches)ry-=.38
     amount=reduce.matches?1:0
@@ -190,6 +259,7 @@ export function makeViewer(host,controls) {
     schedule()
   })
   function release(e){
+    if(e.type==='lostpointercapture'&&e.target!==host)return
     const p=pointers.get(e.pointerId)
     if(!p)return
     if(e.timeStamp-p.timeStamp>70||pointers.size>1)vel=0
