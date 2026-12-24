@@ -6,12 +6,12 @@ menu.onclick=()=>toggle(!nav.classList.contains('open'));
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)});
 function read(){
  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.35).pop()||links[0];
- links.forEach(a=>{if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ if(!active.hasAttribute('aria-current'))links.forEach(a=>{if(a===active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
  $('#read').style.transform='scaleX('+Math.min(1,scrollY/(document.documentElement.scrollHeight-innerHeight))+')'
 }
 addEventListener('scroll',read,{passive:true});addEventListener('resize',read);read();
 const trailer=$('#trailer'),scrub=$('#seek'),vol=$('#volume'),toggleFilm=$('#toggleFilm');
-let pausedByUser=false,inView=true;
+let pausedByUser=false,inView=false;
 function icon(){
  $('#overview').classList.toggle('is-playing',!trailer.paused);
  toggleFilm.innerHTML=trailer.paused?'<svg><use href="#play"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/></svg>';
@@ -25,11 +25,12 @@ function progress(){
  $('.filmbar time').textContent='00:'+String(Math.floor(trailer.currentTime)).padStart(2,'0');
 }
 trailer.onplay=trailer.onpause=trailer.onvolumechange=icon;
-let filmFrame;
-function clockTick(){progress();if(!trailer.paused&&inView)filmFrame=requestAnimationFrame(clockTick)}
-trailer.addEventListener('playing',()=>{cancelAnimationFrame(filmFrame);clockTick()});
-trailer.addEventListener('pause',()=>{cancelAnimationFrame(filmFrame);progress()});
+trailer.addEventListener('pause',progress);
 trailer.ontimeupdate=progress;
+trailer.addEventListener('error',()=>{
+ if(!trailer.currentSrc.endsWith('/quick/film.mp4'))return;
+ trailer.src='assets/premiere.mp4';if(inView&&!pausedByUser)playTrailer()
+});
 trailer.onclick=toggleFilm.onclick=()=>{pausedByUser=!trailer.paused;if(pausedByUser)trailer.pause();else playTrailer()};
 vol.onclick=()=>{trailer.muted=!trailer.muted;if(!pausedByUser)playTrailer()};
 $('#full').onclick=()=>{
@@ -38,7 +39,8 @@ $('#full').onclick=()=>{
  else if(trailer.webkitEnterFullscreen)trailer.webkitEnterFullscreen();else trailer.controls=true;
 };
 scrub.oninput=()=>{trailer.currentTime=+scrub.value;progress()};
-new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(!inView)trailer.pause();else if(!pausedByUser)playTrailer()},{threshold:0.04}).observe(trailer);
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting&&entry.intersectionRatio>=.04;if(!inView)trailer.pause();else if(!pausedByUser&&!document.hidden)playTrailer()},{threshold:0.04}).observe(trailer);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)trailer.pause();else if(inView&&!pausedByUser)playTrailer()});
 icon();progress();
 if(location.hash==='#archive')requestAnimationFrame(()=>$('#archive').scrollIntoView({behavior:'instant'}));
 
@@ -87,14 +89,63 @@ function moveToStep(time){
    clearTimeout(fallback);dissolve(prev,null,470)
   },{once:true})
  }
+ if(!travel.readyState){travel.preload='auto';travel.load()}
  travel.currentTime=time;state()
 }
+// Each view starts with its own embedded preview. Only replace it with decoded pixels.
+const sceneFiles=new Map();
+window.msPhoto=(key,urgent=false)=>{
+ const pending=sceneFiles.get(key);
+ if(pending){
+  if(urgent)pending.fetchPriority='high';
+  return;
+ }
+ const img=new Image();
+ sceneFiles.set(key,img);
+ img.fetchPriority=urgent?'high':'low';
+ const targets=all('[data-scene="'+key+'"]');
+ const src='assets/quick/'+key+'.webp';
+ const upgrade=async()=>{
+  for(const file of [src,'assets/'+key+'.webp']){
+   try{
+    img.src=file;
+    await img.decode();
+    if(!img.naturalWidth)continue;
+    for(const view of targets)view.src=img.src;
+    return;
+   }catch{/* The embedded photo remains usable, even if both requests fail. */}
+  }
+  sceneFiles.delete(key);
+ };
+ upgrade();
+};
+const photos=new IntersectionObserver(entries=>{
+ for(const e of entries)if(e.isIntersecting){
+  window.msPhoto(e.target.dataset.scene);
+ }
+},{rootMargin:'600px'});
+all('img[data-scene]').forEach(el=>{
+ const fallback=el.getAttribute('src');
+ el.addEventListener('error',()=>{
+  if(el.getAttribute('src')===fallback)return;
+  sceneFiles.delete(el.dataset.scene);
+  el.src=fallback;
+ });
+ photos.observe(el);
+});
+window.addEventListener('online',()=>{
+ all('img[data-scene]').forEach(el=>{
+  const r=el.getBoundingClientRect();
+  if(r.bottom>0&&r.top<innerHeight)window.msPhoto(el.dataset.scene);
+ });
+});
+
 const sceneButtons=all('.scene .switch button'),pictures=all('.scene img');
 let requested=0;
 sceneButtons.forEach((b,i)=>b.onclick=async()=>{
- if(i===requested)return;
+ if(i===requested){window.msPhoto(pictures[i].dataset.scene,true);return;}
  requested=i;
- try{await pictures[i].decode()}catch{}
+ window.msPhoto(pictures[i].dataset.scene,true);
  if(i!==requested)return;
  pictures.forEach((im,j)=>im.setAttribute('aria-hidden',i!==j));
  sceneButtons.forEach((bu,j)=>bu.setAttribute('aria-pressed',i===j));
@@ -147,6 +198,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const btns=[...document.querySelectorAll('.moments button')],fields=['tag','title','need','answer'].map(k=>document.getElementById('j-'+k));
 const items=[fields.map(el=>el.textContent),['休息　/　收回视线','只想趴一小会儿，还要去找空房间吗？','午饭后只有十五分钟空档。离开座位要找地方，留在桌边又会在同事走过时下意识地抬头。','让罩体在原位降下，灯光调暗、调暖。预设十五分钟，醒来后也可以随时提前结束。'],['协作　/　重新开放','邻座想和我一起看下一版方案。','刚才挡住视线的边界，现在挡住了交流。下一个想用这只罩的人，也需要知道还要等多久。','把结束按钮留在计时页。罩体抬高并回到桌端，视线打开后，空闲提醒发给同排正在等候的人。']];
 btns.forEach((b,i)=>b.onclick=()=>{
+ window.msPhoto(document.querySelectorAll('.diary img')[i].dataset.scene,true);
  if(b.getAttribute('aria-pressed')==='true')return;
  btns.forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
  fields.forEach((f,j)=>f.textContent=items[i][j]);

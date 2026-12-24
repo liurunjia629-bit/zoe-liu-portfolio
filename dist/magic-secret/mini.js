@@ -1,6 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s), root=$('#msScreen'), phone=$('#msPhone'), model=$('#model'),fallback=$('#fallback');
-const asset=k=>k;
+const asset=k=>k.replace(/^assets\/(occupied-v3|scan)\.webp$/, 'assets/quick/$1.webp').replace('assets/park.jpg','assets/quick/park.webp');
 const files=['calm','sleep','eye','lit'],names=['平缓','睡眠','护眼','自定义'],defaults=[[50,32],[15,78],[43,50],[65,62]];
 const iconPaths={scan:'M8 3H5Q3 3 3 5V8 M16 3H19Q21 3 21 5V8 M8 21H5Q3 21 3 19V16 M16 21H19Q21 21 21 19V16 M2 12H22',home:'M2 11 12 2 22 11 M5 11V21H10V15H14V21H19V11',person:'M12 12A4.6 4.6 0 1 1 12 2.8A4.6 4.6 0 1 1 12 12M3 21C3 10 21 10 21 21Z',back:'M15 4 7 12 15 20',next:'M9 4 17 12 9 20',clock:'M12 21A9 9 0 1 1 12 3A9 9 0 1 1 12 21M12 7V12L16 14',check:'M4 12 10 18 20 6',sun:'M12 17A5 5 0 1 1 12 7 A5 5 0 1 1 12 17 M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M5 19L6.4 17.6M17.6 6.4L19 5',moon:'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z',eye:'M2 12Q12 -4 22 12Q12 28 2 12ZM12 15A3 3 0 1 1 12 9A3 3 0 1 1 12 15',tune:'M3 6H9M13 6H21M3 12H14M18 12H21M3 18H6M10 18H21M10 4V8M16 10V14M8 16V20',pin:'M12 22C-11 0 35 0 12 22ZM12 12A2 2 0 1 1 12 8A2 2 0 1 1 12 12',info:'M12 21A9 9 0 1 1 12 3A9 9 0 1 1 12 21M12 11V16M12 7V7.5'};
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+iconPaths[k]+'"/></svg>';
@@ -9,7 +9,7 @@ const pad=v=>String(v).padStart(2,'0'), clock=seconds=>pad(Math.floor(seconds/60
 const motion=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
 const img=name=>asset('assets/ms/'+name+'.webp');
 let seat,screen,mode,minutes,bright,temp,preview,member,waitUntil,remind,history,action,start,elapsed,cancelAt,guide;
-let toastTimer,frameId,render3D,showing=true;
+let toastTimer,frameId,render3D,showing=false;
 root.innerHTML='<div class="m-device"><div class="m-clock"><b></b><i></i><svg viewBox="0 0 71 14" aria-hidden="true"><path d="M1 12V9h3v3zM6 12V7h3v5zM11 12V4h3v8zM16 12V1h3v11zM24 4Q33 -3 42 4L40 6Q33 1 26 6ZM27 7Q33 2 39 7L37 9Q33 6 29 9ZM30 10Q33 8 36 10L33 13ZM48 2h19v10H48zm21 3h2v4h-2z"/></svg></div><div class="m-head"></div><div class="m-main"></div><div class="m-tabs"></div><div class="m-msg" role="status"></div><div class="m-island"></div></div>';
 const body=$('.m-main'),notice=$('.m-msg'),bar=$('.m-head'),tabs=$('.m-tabs');
 function toast(s){clearTimeout(toastTimer);notice.innerText=s;notice.classList.add('visible');toastTimer=setTimeout(()=>notice.classList.remove('visible'),2600)}
@@ -23,7 +23,7 @@ function seatRow(id){
  return '<div class="m-row '+(taken?'taken':'')+'"><div class="m-pair"><b>'+id+' 排</b><span>'+(taken?'B3 使用中 · 约 <em class="m-wait">20</em> 分钟':'设备空闲')+'</span></div><div class="m-seats">'+[1,2,3].map(n=>btn(id+n,id+n+(taken&&n===3?'<small>占用</small>':''),'','aria-pressed="'+(seat===id+n)+'"')).join('')+'</div></div>'
 }
 function home(){
- return '<div class="m-photo"><img src="'+asset('assets/occupied-v3.webp')+'" alt=""><div><strong>'+(member?'zoey，你好':'你好，欢迎使用')+'</strong><span>'+icon('pin')+' 共享办公区　·　01 号桌</span></div></div>'+
+ return '<div class="m-photo"><img loading="lazy" decoding="async" src="'+asset('assets/occupied-v3.webp')+'" alt=""><div><strong>'+(member?'zoey，你好':'你好，欢迎使用')+'</strong><span>'+icon('pin')+' 共享办公区　·　01 号桌</span></div></div>'+
  '<div class="m-title"><strong>我的工位</strong>'+btn('scan',icon('scan')+'模拟扫码','m-scan')+'</div>'+
  '<div class="m-section">'+seatRow('A')+seatRow('B')+'</div>'+
  '<div class="m-helper">'+(locked()?'B 排共用一只罩，可等候或换到 A 排。':'每排共用一只罩，点选你所在的座位。')+'</div>'+
@@ -108,7 +108,7 @@ root.addEventListener('click',e=>{
  case 'remind':remind=!remind;go('home');toast(remind?'已开启本页空闲提醒':'已取消提醒');break;
  case 'preview':preview=!preview;b.setAttribute('aria-pressed',preview);applyTone();break;
  case 'prev':case 'next':guide=(guide+(key==='prev'?2:1))%3;go('guide');window.msEnter($('.m-article'),6,340);break;
- case 'start':if(locked()){go('home');return}action='move';start=performance.now();elapsed=0;go('session');break;
+ case 'start':if(locked()){go('home');return}action='move';start=performance.now();elapsed=0;go('session');if(!frameId)tick();break;
  default:go(key)
  }
 });
@@ -116,7 +116,7 @@ root.oninput=e=>{let s=e.target;if(!s.dataset.slider)return;if(s.dataset.slider=
 const phase={move:'高位横移',down:'垂直降下',using:'使用中',up:'正在抬升',return:'返回桌端'};
 let slide=0,drop=0,prevSlide,prevDrop;
 const smooth=x=>(x=Math.min(1,Math.max(0,x)),x*x*(3-2*x));
-function stop(){prevSlide=slide;prevDrop=drop;cancelAt=performance.now();action=drop>0?'up':'return';update()}
+function stop(){prevSlide=slide;prevDrop=drop;cancelAt=performance.now();action=drop>0?'up':'return';update();if(!frameId)frameId=requestAnimationFrame(loop)}
 function tick(){
  let now=performance.now();
  if(waitUntil&&waitUntil<=now){
@@ -124,7 +124,7 @@ function tick(){
    if(remind)toast('B 排已空闲，可回首页选择工位');remind=false
  }
  if(action){
-  let d=(now-start)/1000;
+  const prior=action;let d=(now-start)/1000;
   if(action==='up'||action==='return'){
    d=(now-cancelAt)/1000;drop=prevDrop*(1-smooth(d/1.65));slide=prevSlide*(1-smooth((d-(prevDrop>0?1.65:0))/1.85));
    if(drop===0)action='return';
@@ -134,26 +134,27 @@ function tick(){
     action=d<1.85?'move':d<3.5?'down':'using';elapsed=Math.max(0,d-3.5);
     if(elapsed>=minutes){elapsed=minutes;stop();return}
   }
-  update(action!=='using')
+  update(prior!==action||action!=='using')
  }
- if(showing&&action&&action!=='using'&&motion())frameId=requestAnimationFrame(loop)
+ if(showing&&!frameId&&action&&action!=='using'&&motion())frameId=requestAnimationFrame(loop)
 }
 function loop(){frameId=null;tick()}
+function write(el,text){if(el.textContent!==text)el.textContent=text}
 function update(redraw=true){
  let status=locked()?'B 排使用中':'桌端待机',hint=locked()?'可开启空闲提醒，或更换工位':'扫码或选择所在座位';
  if(screen==='modes'||screen==='check')hint='选择灯光、时长并确认呼叫';
  if(screen==='done')hint='已归位，等待下一次呼叫';
  if(action){
    status=phase[action];hint=({move:'沿轨道移到 '+seat+' 上方',down:'请留意头顶，保持坐姿',using:'计时中，可随时提前结束',up:'罩体升高后将返回桌端',return:'归位后开放同排呼叫'})[action];
-   $('#m-action').textContent=status;$('#m-status').textContent=hint;
+   write($('#m-action'),status);write($('#m-status'),hint);
    let run=action==='using',ending=action==='up'||action==='return';
-   const output=$('.m-session strong');output.textContent=run?clock(Math.ceil((minutes-elapsed)*60)):seat;
-   $('.m-session span').textContent=run?'剩余时间':status;
+   const output=$('.m-session strong');write(output,run?clock(Math.ceil((minutes-elapsed)*60)):seat);
+   write($('.m-session span'),run?'剩余时间':status);
    $('.m-session circle+circle').style.strokeDashoffset=run?elapsed*100/minutes:100-50*(drop+slide);
-   const stopBtn=$('[data-act="stop"]');stopBtn.disabled=ending;stopBtn.textContent=ending?'正在归位':run?'提前结束':'取消呼叫'
+   const stopBtn=$('[data-act="stop"]');stopBtn.disabled=ending;write(stopBtn,ending?'正在归位':run?'提前结束':'取消呼叫')
  }
- $('#phase').textContent=status;$('#hint').textContent=hint;$('#deskTag').textContent='01 号桌　/　'+seat;
- $('.lab-title h3').textContent=locked()?'B 排的罩正在使用':'在 '+seat+' 呼叫隐私罩';
+ write($('#phase'),status);write($('#hint'),hint);write($('#deskTag'),'01 号桌　/　'+seat);
+ write($('.lab-title h3'),locked()?'B 排的罩正在使用':'在 '+seat+' 呼叫隐私罩');
  if(redraw)draw()
 }
 function draw(){
@@ -162,14 +163,25 @@ function draw(){
    render3D({seat,slide,drop,temp,bright,busy:busy(),angle:seat[0]==='B'?-2.78:.36,pitch:.29,zoom:.94});
  }else{const f=asset('assets/'+(drop>.3?'lowered':slide>.45?'above':'park')+'.jpg');if(fallback.getAttribute('src')!==f)fallback.src=f}
  const canvas=$('.m-session canvas,.m-checkimg');
- if(canvas){const src=render3D?model:fallback;if(!render3D&&!fallback.complete)return;const ctx=canvas.getContext('2d'),{width:w,height:h}=canvas;ctx.clearRect(0,0,w,h);const scale=Math.min(w/src.width,h/src.height);ctx.drawImage(src,(w-scale*src.width)/2,(h-scale*src.height)/2,scale*src.width,scale*src.height)}
+ if(canvas){const src=render3D?model:fallback;if(!render3D&&(!fallback.complete||!fallback.naturalWidth))return;const ctx=canvas.getContext('2d'),{width:w,height:h}=canvas;ctx.clearRect(0,0,w,h);const scale=Math.min(w/src.width,h/src.height);ctx.drawImage(src,(w-scale*src.width)/2,(h-scale*src.height)/2,scale*src.width,scale*src.height)}
+}
+// Keep the phone interactive while the workstation and shared renderer arrive.
+let mounting=false;
+async function prepareStudio(){
+ if(render3D||mounting)return;
+ mounting=true;
+ try{
+  const studio=await import('./studio.js?v=fast1');
+  if(!showing)return;
+  render3D=studio.mount(model);fallback.hidden=true;draw()
+ }catch{fallback.hidden=false}finally{mounting=false}
 }
 const observer=new IntersectionObserver(([e])=>{
  showing=e.isIntersecting;
- if(showing){if(!render3D&&window.MSStudio){try{render3D=window.MSStudio(model);fallback.hidden=true}catch{}}
- draw()}
-},{rootMargin:'1200px'});
+ if(showing){time();draw();prepareStudio()}
+},{rootMargin:'460px'});
 observer.observe(model);
+window.addEventListener('online',()=>{if(showing)prepareStudio()});
 fallback.onload=()=>{if(!render3D)draw()};
 new ResizeObserver(()=>draw()).observe(model);
 $('#reset').onclick=()=>{slide=drop=0;root.querySelector('.m-pop')?.remove();reset()};
@@ -180,9 +192,10 @@ document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
  (innerWidth<=715?phone:$('#demo')).scrollIntoView({block:innerWidth<=715?'center':'start',behavior:motion()?'smooth':'instant'})
 });
 function time(){
- const d=new Date();$('.m-clock b').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+ if(document.hidden||(!showing&&!action&&!Number.isFinite(waitUntil)))return;
+ const d=new Date(),stamp=pad(d.getHours())+':'+pad(d.getMinutes());write($('.m-clock b'),stamp);
  const w=$('.m-wait');if(w&&waitUntil!==Infinity)w.textContent=Math.max(1,Math.ceil((waitUntil-performance.now())/1000));
  if(!frameId)tick()
 }
-reset();time();setInterval(time,150)
+reset();time();setInterval(time,250)
 })();

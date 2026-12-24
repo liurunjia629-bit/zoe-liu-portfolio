@@ -50,7 +50,7 @@ async function choose(n,force=false){
   try {
     if(!window.DecompressionStream)throw new Error('No gzip decoder')
     const [lib,bytes]=await Promise.all([
-      import('./viewer.js?v=light2'),
+      import('./viewer.js?v=fast1'),
       fetch('models/'+o.id+'.bin?v=light2',{signal}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
     ])
     if(signal.aborted)return

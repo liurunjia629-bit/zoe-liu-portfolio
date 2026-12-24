@@ -30,7 +30,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)document.qu
 reduced.addEventListener('change',()=>{if(reduced.matches){userPaused=true;document.querySelectorAll('.ambient-video,#product-motion').forEach(video=>video.pause())}});
 document.querySelectorAll('[data-flow]').forEach(button=>button.addEventListener('click',()=>{
  const i=button.dataset.flow,label=button.textContent.slice(2);
- document.getElementById('flow-image').src=`assets/flow-${i}.png`;
+ document.getElementById('flow-image').src=`assets/quick/flow-${i}.webp`;
  document.getElementById('flow-image').alt=`步骤 ${i}：${label}`;
  document.getElementById('flow-original').href=`assets/flow-${i}.png`;
  document.getElementById('flow-caption').textContent=`0${i} / ${label}`;

@@ -1,4 +1,4 @@
-import * as T from '../assets/three.module.js'
+import * as T from '../assets/three.lite.js'
 
 // Quantized positions and local triangle indices are delta coded per part.
 // Keep the packed position and normal buffers on the GPU.

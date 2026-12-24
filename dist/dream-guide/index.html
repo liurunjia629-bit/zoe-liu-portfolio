@@ -13,6 +13,7 @@
   <script defer src="site.js"></script>
   <script defer src="family.js"></script>
 <link rel="stylesheet" href="../reflection.css?v=1">
+<style>:where(img[style*="--ratio:"]){aspect-ratio:auto var(--ratio)}</style>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -39,9 +40,9 @@
 <main>
   <section class="hero" id="overview" data-view="0" aria-label="童梦引航产品概览">
     <div class="gallery">
-      <img src="assets/duo.webp" fetchpriority="high" alt="粉蓝两支盲杖相向斜放，握柄为带有圆孔的水滴形" class="slide active" data-name="双色设计">
-      <img src="assets/handle.webp" alt="浅粉色环形握柄与金属调节扣" class="slide" data-name="环形握柄" aria-hidden="true">
-      <img src="assets/standing.webp" alt="紫色儿童盲杖展开后的整体比例" class="slide" data-name="整杖形态" aria-hidden="true">
+      <img style="--ratio:3840 / 2160" decoding="async" src="assets/duo.webp" fetchpriority="high" alt="粉蓝两支盲杖相向斜放，握柄为带有圆孔的水滴形" class="slide active" data-name="双色设计">
+      <img style="--ratio:3840 / 2160" loading="lazy" decoding="async" src="assets/handle.webp" alt="浅粉色环形握柄与金属调节扣" class="slide" data-name="环形握柄" aria-hidden="true">
+      <img style="--ratio:3840 / 2160" loading="lazy" decoding="async" src="assets/standing.webp" alt="紫色儿童盲杖展开后的整体比例" class="slide" data-name="整杖形态" aria-hidden="true">
     </div>
     <div class="hero-copy">
       <div class="kicker"><span class="mark" aria-hidden="true"></span>DREAM GUIDE</div>
@@ -82,7 +83,7 @@
       <div><dt>设计阶段</dt><dd>产品建模与家长端原型</dd></div>
     </dl>
     <figure class="street">
-      <a class="zoom" href="assets/street.webp"><img loading="lazy" src="assets/street.webp" width="1746" height="1058" alt="孩子握着童梦引航，在人行横道前确认前进的方向"></a>
+      <a class="zoom" href="assets/street.webp"><img decoding="async" loading="lazy" src="assets/quick/street.webp" width="1746" height="1058" alt="孩子握着童梦引航，在人行横道前确认前进的方向"></a>
       <figcaption>路口的方向判断 <span>使用情境合成图</span></figcaption>
     </figure>
     <div class="story">
@@ -112,8 +113,8 @@
       <div><div class="label">需求取舍 / Priorities</div><h3>先解决走偏的那一刻</h3><p>结合故事板和网络资料，我按预期使用频率排了四个场景。步行时反复出现的方向判断，成为这支盲杖的设计起点。</p>
         <figure class="maps">
           <div>
-            <a class="zoom" href="assets/map-1.png"><img src="assets/map-1.png" alt="地图截图，头像旁的蓝色三角朝向右上方，与路线方向一致" loading="lazy"></a>
-            <a class="zoom" href="assets/map-2.png"><img src="assets/map-2.png" alt="地图截图，蓝色三角已经朝左，去上车站的文字没有变化" loading="lazy"></a>
+            <a class="zoom" href="assets/map-1.png"><img style="--ratio:797 / 702" decoding="async" src="assets/map-1.png" alt="地图截图，头像旁的蓝色三角朝向右上方，与路线方向一致" loading="lazy"></a>
+            <a class="zoom" href="assets/map-2.png"><img style="--ratio:575 / 520" decoding="async" src="assets/map-2.png" alt="地图截图，蓝色三角已经朝左，去上车站的文字没有变化" loading="lazy"></a>
           </div>
           <figcaption>两次导航都写着「去上车站」。只有头像旁的小箭头变了，读屏却漏掉了这条关键线索。</figcaption>
         </figure>
@@ -143,22 +144,22 @@
           <button aria-pressed="false"><small>06</small>智能导盲眼镜 <span>环境识别</span></button>
         </div>
         <div class="case-detail" aria-live="polite">
-          <figure data-panel><a class="zoom" href="assets/music-bond.webp"><img src="assets/music-bond.webp" alt="Music Bond 环形头戴设备" loading="lazy"></a>
+          <figure data-panel><a class="zoom" href="assets/music-bond.webp"><img style="--ratio:1274 / 677" decoding="async" src="assets/music-bond.webp" alt="Music Bond 环形头戴设备" loading="lazy"></a>
             <figcaption><h3>用音高和音量描述空间</h3><p>Music Bond 用红外感知障碍，再用骨传导传递声音。耳朵可以听见周围，但孩子需要同时分辨环境声和代表高度、距离的音符。我想把频繁出现的方向提示交给触觉。</p></figcaption>
           </figure>
-          <figure data-panel hidden><a class="zoom" href="assets/smart-cane.webp"><img src="assets/smart-cane.webp" loading="lazy" alt="智能导盲杖手柄的多键操作区"></a>
+          <figure data-panel hidden><a class="zoom" href="assets/smart-cane.webp"><img style="--ratio:844 / 470" decoding="async" src="assets/smart-cane.webp" loading="lazy" alt="智能导盲杖手柄的多键操作区"></a>
             <figcaption><h3>握住盲杖时，就能收到提示</h3><p>这支杖用陀螺仪判断偏转，还能提示台阶。握柄本来就和手接触，是自然的反馈位置。需要双击的按键和额外的重量也提醒我，孩子走路时不宜频繁操作。</p></figcaption>
           </figure>
-          <figure data-panel hidden><a class="zoom" href="assets/my-way.webp"><img src="assets/my-way.webp" loading="lazy" alt="MY WAY VIP 颈挂式路线助手"></a>
+          <figure data-panel hidden><a class="zoom" href="assets/my-way.webp"><img style="--ratio:1400 / 543" decoding="async" src="assets/my-way.webp" loading="lazy" alt="MY WAY VIP 颈挂式路线助手"></a>
             <figcaption><h3>第一次走，为下一次留下线索</h3><p>MY WAY VIP 记录沿途地标，再次经过时提供方向反馈。它启发我把「学会一条路」纳入目标。不过昨天记住的地标，无法说明今天路上有没有新障碍，杖尖依然重要。</p></figcaption>
           </figure>
-          <figure data-panel hidden><a class="zoom" href="assets/ashirase.webp"><img src="assets/ashirase.webp" loading="lazy" alt="Ashirase 鞋内振动配件和手机路线"></a>
+          <figure data-panel hidden><a class="zoom" href="assets/ashirase.webp"><img style="--ratio:1280 / 853" decoding="async" src="assets/ashirase.webp" loading="lazy" alt="Ashirase 鞋内振动配件和手机路线"></a>
             <figcaption><h3>把转向提示放在脚上</h3><p>Ashirase 通过蓝牙连接手机，让脚的不同位置振动。嘈杂街道上的提示可以很安静。室内和狭窄空间的定位误差，则让我意识到导航提示与近处探路要分开考虑。</p></figcaption>
           </figure>
-          <figure data-panel hidden><a class="zoom" href="assets/amelie.webp"><img src="assets/amelie.webp" loading="lazy" alt="Amelie 的胸前配件、耳机和手机"></a>
+          <figure data-panel hidden><a class="zoom" href="assets/amelie.webp"><img style="--ratio:1200 / 805" decoding="async" src="assets/amelie.webp" loading="lazy" alt="Amelie 的胸前配件、耳机和手机"></a>
             <figcaption><h3>公交上的每一步，都有不同问题</h3><p>Amelie 用胸前设备辨认车次和空位，通过耳机提示下车。它把乘车过程分得很细，但随身配件也可能松脱、遗失。我希望孩子出门时少带一件需要照管的东西。</p></figcaption>
           </figure>
-          <figure data-panel hidden><a class="zoom" href="assets/glasses.webp"><img src="assets/glasses.webp" loading="lazy" alt="带有前方感知模块的智能导盲眼镜"></a>
+          <figure data-panel hidden><a class="zoom" href="assets/glasses.webp"><img style="--ratio:1099 / 787" decoding="async" src="assets/glasses.webp" loading="lazy" alt="带有前方感知模块的智能导盲眼镜"></a>
             <figcaption><h3>看到的信息，哪些值得说出来？</h3><p>深度相机可以采集物体信息，再转成语音。考虑设备成本和碰撞损坏的风险，我把影像识别集中在孩子主动选择的地标上，保留盲杖原有的探路方式。</p></figcaption>
           </figure>
         </div>
@@ -212,7 +213,7 @@
             <div><dt>下一次 / 再认</dt><dd>再次经过时，摄像头尝试匹配上次记录的地标。认出拱门，盲杖就用语音提醒小鸣。若拱门被挡住，导航会暂停原先的转向提示，等他确认现场情况。</dd></div>
           </dl>
         </div>
-        <a class="zoom" href="assets/camera-blue.webp"><img loading="lazy" src="assets/camera-blue.webp" alt="浅蓝色环形握柄的底部摄像头特写"></a>
+        <a class="zoom" href="assets/camera-blue.webp"><img style="--ratio:3840 / 2160" decoding="async" loading="lazy" src="assets/camera-blue.webp" alt="浅蓝色环形握柄的底部摄像头特写"></a>
       </div>
       <div class="tech"><span>技术设想</span><p>手机与盲杖配对，计算路线偏移。我想用摄像头比对地标，用红外感应与超声波测距探测近处的障碍。地图还没更新时，设备可以先说清楚自己发现了什么，再由孩子和现场的人一起确认通行情况。</p></div>
     </div>
@@ -224,22 +225,22 @@
         <p>从头戴到穿戴，几轮草图都在寻找放置传感器的位置。画到手和杖尖时，我发现自己最想保留的是一段距离。握住盲杖，孩子就能探到手还够不着的地方。</p>
     </div>
     <div class="sketches">
-      <figure><a class="zoom sketch" href="assets/headset.webp"><img loading="lazy" src="assets/headset.webp" alt="头带、耳机与镜框的铅笔草图"></a>
+      <figure><a class="zoom sketch" href="assets/headset.webp"><img style="--ratio:1280 / 960" decoding="async" loading="lazy" src="assets/headset.webp" alt="头带、耳机与镜框的铅笔草图"></a>
         <figcaption><h3><i>01</i>头戴设备</h3><p>把摄像头和耳机放在一起，识别与语音衔接得很自然。但头部轮廓太抢眼，我担心孩子和伙伴玩耍时会在意它。</p></figcaption>
       </figure>
-      <figure><a class="zoom sketch" href="assets/wearables.webp"><img loading="lazy" src="assets/wearables.webp" alt="颈挂、耳挂和手持模块的组合草图"></a>
+      <figure><a class="zoom sketch" href="assets/wearables.webp"><img style="--ratio:1280 / 960" decoding="async" loading="lazy" src="assets/wearables.webp" alt="颈挂、耳挂和手持模块的组合草图"></a>
         <figcaption><h3><i>02</i>多件穿戴</h3><p>把感知模块分到颈部、耳边和手上，仍然缺少盲杖向前伸出去的那段距离。我决定回到孩子熟悉的探杖动作。</p></figcaption>
       </figure>
-      <figure><a class="zoom sketch" href="assets/gyro.webp"><img loading="lazy" src="assets/gyro.webp" alt="陀螺仪及带显示面板的杖柄构想"></a>
+      <figure><a class="zoom sketch" href="assets/gyro.webp"><img style="--ratio:1280 / 960" decoding="async" loading="lazy" src="assets/gyro.webp" alt="陀螺仪及带显示面板的杖柄构想"></a>
         <figcaption><h3><i>03</i>改变重心</h3><p>我试着用陀螺仪改变握持手感，引导孩子修正方向，也画过能显示付款码和身份信息的屏幕。最后保留了更直接的振动提示。</p></figcaption>
       </figure>
-      <figure><a class="zoom sketch" href="assets/roller.webp"><img loading="lazy" src="assets/roller.webp" alt="杖尖按压伸缩机构和滚轮草图"></a>
+      <figure><a class="zoom sketch" href="assets/roller.webp"><img style="--ratio:2394 / 1796" decoding="async" loading="lazy" src="assets/quick/roller.webp" alt="杖尖按压伸缩机构和滚轮草图"></a>
         <figcaption><h3><i>04</i>可伸缩滚轮</h3><p>借鉴圆珠笔的按压结构，让滚轮可以伸出推行，也可以缩回敲击。这一轮探索让我注意到，杖尖本身就会向手传回信息。</p></figcaption>
       </figure>
-      <figure><a class="zoom sketch" href="assets/shape.webp"><img loading="lazy" src="assets/shape.webp" alt="不同曲率与连接方式的盲杖外形草图"></a>
+      <figure><a class="zoom sketch" href="assets/shape.webp"><img style="--ratio:1280 / 960" decoding="async" loading="lazy" src="assets/shape.webp" alt="不同曲率与连接方式的盲杖外形草图"></a>
         <figcaption><h3><i>05</i>柔和的轮廓</h3><p>我试过弯折、环状和不同大小的转角。希望盲杖有一点玩具的亲切感，同时减少不必要的凸起和装饰。</p></figcaption>
       </figure>
-      <figure><a class="zoom sketch" href="assets/hand.webp"><img loading="lazy" src="assets/hand.webp" alt="手部握姿、仿生曲面和按键位置研究"></a>
+      <figure><a class="zoom sketch" href="assets/hand.webp"><img style="--ratio:1080 / 688" decoding="async" loading="lazy" src="assets/hand.webp" alt="手部握姿、仿生曲面和按键位置研究"></a>
         <figcaption><h3><i>06</i>围绕手重新画</h3><p>我把手指和掌心画回草图里，比较不同握姿，推敲拇指够得到的按键位置，以及能让手掌自然贴合的弧线。</p></figcaption>
       </figure>
     </div>
@@ -249,14 +250,14 @@
       <p>我用草图和关键词生成一组造型参考，比较圆形按钮、模块化杖身和马卡龙配色。最想留下的是圆环带来的握持空间，以及两段杖身相接时轻巧的色彩变化。</p>
     </div>
     <div class="studies">
-      <figure><a class="zoom" href="assets/buttons.webp"><img loading="lazy" src="assets/buttons.webp" alt="AI 辅助设计参考，按键分布"></a><figcaption>按键分布</figcaption></figure>
-      <figure><a class="zoom" href="assets/rounded.webp"><img loading="lazy" src="assets/rounded.webp" alt="AI 辅助设计参考，圆润轮廓"></a><figcaption>圆润轮廓</figcaption></figure>
-      <figure><a class="zoom" href="assets/pastels.webp"><img loading="lazy" src="assets/pastels.webp" alt="AI 辅助设计参考，柔和配色"></a><figcaption>柔和配色</figcaption></figure>
-      <figure><a class="zoom" href="assets/modular.webp"><img loading="lazy" src="assets/modular.webp" alt="AI 辅助设计参考，分段组合"></a><figcaption>分段组合</figcaption></figure>
-      <figure><a class="zoom" href="assets/dials.webp"><img loading="lazy" src="assets/dials.webp" alt="AI 辅助设计参考，旋钮细节"></a><figcaption>旋钮细节</figcaption></figure>
+      <figure><a class="zoom" href="assets/buttons.webp"><img style="--ratio:1140 / 1140" decoding="async" loading="lazy" src="assets/buttons.webp" alt="AI 辅助设计参考，按键分布"></a><figcaption>按键分布</figcaption></figure>
+      <figure><a class="zoom" href="assets/rounded.webp"><img style="--ratio:1141 / 1144" decoding="async" loading="lazy" src="assets/rounded.webp" alt="AI 辅助设计参考，圆润轮廓"></a><figcaption>圆润轮廓</figcaption></figure>
+      <figure><a class="zoom" href="assets/pastels.webp"><img style="--ratio:1143 / 1140" decoding="async" loading="lazy" src="assets/pastels.webp" alt="AI 辅助设计参考，柔和配色"></a><figcaption>柔和配色</figcaption></figure>
+      <figure><a class="zoom" href="assets/modular.webp"><img style="--ratio:1141 / 1138" decoding="async" loading="lazy" src="assets/modular.webp" alt="AI 辅助设计参考，分段组合"></a><figcaption>分段组合</figcaption></figure>
+      <figure><a class="zoom" href="assets/dials.webp"><img style="--ratio:950 / 950" decoding="async" loading="lazy" src="assets/dials.webp" alt="AI 辅助设计参考，旋钮细节"></a><figcaption>旋钮细节</figcaption></figure>
     </div>
     <div class="final-sketch" id="grip">
-      <a class="zoom" href="assets/design.webp"><img loading="lazy" src="assets/design.webp" width="1546" height="1080" alt="终稿草图，从 7 字形到圆环握柄，儿童持杖姿势与分段收纳研究"></a>
+      <a class="zoom" href="assets/design.webp"><img decoding="async" loading="lazy" src="assets/design.webp" width="1546" height="1080" alt="终稿草图，从 7 字形到圆环握柄，儿童持杖姿势与分段收纳研究"></a>
       <div><span class="label">终稿 / Final sketch</span>
         <h3>把「7」的转角，<br>连成一个圆。</h3>
         <p>我沿着「7」字形的横段画出手掌的支点，再把线条收回成环。手掌搭在上方，手指扣住内侧，拇指就近操作侧键。这样，拍照时可以保持探路的握姿，环下的镜头也朝向前路。</p>
@@ -273,19 +274,19 @@
         <p>从握柄到杖尖，我把最常用的提示留在手心，把需要主动操作的记录键放在指边。分段杖身承担长度调节，末端保留孩子熟悉的探路触点。</p>
       </div>
       <div class="presentation">
-        <a class="zoom" href="assets/standing.webp"><img src="assets/standing.webp" alt="童梦引航整杖建模，圆环握柄和直杆的完整比例" loading="lazy"></a>
+        <a class="zoom" href="assets/standing.webp"><img style="--ratio:3840 / 2160" decoding="async" src="assets/standing.webp" alt="童梦引航整杖建模，圆环握柄和直杆的完整比例" loading="lazy"></a>
         <div><span class="label">Dream Guide</span><h3>跟着孩子<br>一起长高。</h3></div>
         <small>儿童智能盲杖 / 产品概念</small>
       </div>
       <div class="details-grid">
-        <figure><a class="zoom" href="assets/handle.webp"><img loading="lazy" src="assets/handle.webp" alt="粉色环形握柄，内侧与掌心接触的位置用于振动反馈"></a><figcaption><h3>环形握柄与掌心振动</h3><p>杖尖碰到地面，手里会感到一次回震。握柄把方向提示分成两下或三下短振，中间留出停顿。孩子调整回原路线后，提示停止，家长也能看到回正的消息。</p><a class="detail-link" href="#concept">试试方向纠偏 ↗</a></figcaption></figure>
-        <figure><a class="zoom" href="assets/camera-pink.webp"><img loading="lazy" src="assets/camera-pink.webp" alt="握柄下方的前向摄像头"></a><figcaption><h3>握柄下方的前向摄像头</h3><p>镜头藏在圆环底部。孩子自然持杖、杖尖向前时，镜头对准前方路面。侧键可以记录地标，需要家长帮忙辨认时，孩子可以主动分享一张路况照片。</p><a class="detail-link" href="#viewpoint">查看镜头视角 ↗</a></figcaption></figure>
-        <figure><a class="zoom" href="assets/adjust.webp"><img loading="lazy" src="assets/adjust.webp" alt="伸缩杖身连接套与调节螺钉"></a><figcaption><h3>伸缩调节</h3><p>分段杆件通过连接套衔接。希望同一支盲杖能调整到合适的长度，收短后也方便携带。</p></figcaption></figure>
-        <figure><a class="zoom" href="assets/lock.webp"><img loading="lazy" src="assets/lock.webp" alt="锁扣、转轴和杆件连接处的模型特写"></a><figcaption><h3>杖身锁扣</h3><p>在两段杖身交界处设置锁扣，方便调节后固定。要让孩子自己操作，还需验证开合力度和夹手风险。</p></figcaption></figure>
+        <figure><a class="zoom" href="assets/handle.webp"><img style="--ratio:3840 / 2160" decoding="async" loading="lazy" src="assets/handle.webp" alt="粉色环形握柄，内侧与掌心接触的位置用于振动反馈"></a><figcaption><h3>环形握柄与掌心振动</h3><p>杖尖碰到地面，手里会感到一次回震。握柄把方向提示分成两下或三下短振，中间留出停顿。孩子调整回原路线后，提示停止，家长也能看到回正的消息。</p><a class="detail-link" href="#concept">试试方向纠偏 ↗</a></figcaption></figure>
+        <figure><a class="zoom" href="assets/camera-pink.webp"><img style="--ratio:3840 / 2160" decoding="async" loading="lazy" src="assets/camera-pink.webp" alt="握柄下方的前向摄像头"></a><figcaption><h3>握柄下方的前向摄像头</h3><p>镜头藏在圆环底部。孩子自然持杖、杖尖向前时，镜头对准前方路面。侧键可以记录地标，需要家长帮忙辨认时，孩子可以主动分享一张路况照片。</p><a class="detail-link" href="#viewpoint">查看镜头视角 ↗</a></figcaption></figure>
+        <figure><a class="zoom" href="assets/adjust.webp"><img style="--ratio:3840 / 2160" decoding="async" loading="lazy" src="assets/adjust.webp" alt="伸缩杖身连接套与调节螺钉"></a><figcaption><h3>伸缩调节</h3><p>分段杆件通过连接套衔接。希望同一支盲杖能调整到合适的长度，收短后也方便携带。</p></figcaption></figure>
+        <figure><a class="zoom" href="assets/lock.webp"><img style="--ratio:3840 / 2160" decoding="async" loading="lazy" src="assets/quick/lock.webp" alt="锁扣、转轴和杆件连接处的模型特写"></a><figcaption><h3>杖身锁扣</h3><p>在两段杖身交界处设置锁扣，方便调节后固定。要让孩子自己操作，还需验证开合力度和夹手风险。</p></figcaption></figure>
       </div>
       <div id="viewpoint" class="viewpoint">
-        <div class="lens"><img src="assets/camera-blue.webp" loading="lazy" alt="杖柄下方的镜头位置"><i></i></div>
-        <div class="field"><img src="assets/crossing.webp" loading="lazy" alt="前方视角示意，盲道、人行横道与公园的浅蓝色拱门"><span>前方视角 · AI 情境示意</span></div>
+        <div class="lens"><img style="--ratio:3840 / 2160" decoding="async" src="assets/camera-blue.webp" loading="lazy" alt="杖柄下方的镜头位置"><i></i></div>
+        <div class="field"><img style="--ratio:1672 / 941" decoding="async" src="assets/quick/crossing.webp" loading="lazy" alt="前方视角示意，盲道、人行横道与公园的浅蓝色拱门"><span>前方视角 · AI 情境示意</span></div>
           <div class="lens-note"><h3>「是这个蓝色拱门吗？」</h3><div><p>孩子按键分享路口的画面，家长就能对照此处的地标和位置，回复一条简短的语音。只分享这一次拍下的照片，平时镜头不向家长直播。</p><button class="detail-link" data-preset="share">试着回复孩子 ↗</button></div></div>
       </div>
       <div class="materials" id="cmf">
@@ -294,7 +295,7 @@
       </div>
       <div class="plan" id="dimensions">
         <div><h3>结构与视图</h3><a class="zoom text-link" href="assets/parts.webp" data-caption="功能分布示意图">查看功能标注 <svg class="ne"><use href="#arrow"/></svg></a></div>
-          <a class="zoom technical" href="assets/drawing.webp"><img loading="lazy" src="assets/drawing.webp" alt="盲杖三视图。握柄顶端至杖尖的概念长度，完全展开 1250 毫米，最短使用长度 900 毫米"><span class="measure minimum"><b>最短使用 900 mm</b></span><span class="measure"><b>完全展开 1,250 mm</b></span></a>
+          <a class="zoom technical" href="assets/drawing.webp"><img style="--ratio:2806 / 8527" decoding="async" loading="lazy" src="assets/drawing.webp" alt="盲杖三视图。握柄顶端至杖尖的概念长度，完全展开 1250 毫米，最短使用长度 900 毫米"><span class="measure minimum"><b>最短使用 900 mm</b></span><span class="measure"><b>完全展开 1,250 mm</b></span></a>
         <div class="lengths"><div><span>完全展开</span><strong>125 <em>cm</em></strong></div><div><span>最短使用长度</span><strong>90 <em>cm</em></strong></div><p>从握柄顶端量至杖尖。为 6 岁以上儿童提出的概念尺寸，尚未制作样杖实测。具体使用长度需结合身高、步幅和行走速度，由定向行走专业人员协助试配。<a href="https://shop.rnib.org.uk/products/ambutech-graphite-telescopic-long-cane" target="_blank" rel="noopener">选长参考 · RNIB ↗</a></p></div>
         <div><span>模型三视图 · 尺寸为设计提案</span><span>点击放大线稿</span></div>
       </div>
@@ -310,7 +311,7 @@
       </div>
       <div class="hand-scene">
         <div class="hand-photo">
-          <img loading="lazy" src="assets/parent-hand.webp" alt="家长手持手机查看童梦引航的行程概览，界面显示预计抵达时间" width="1672" height="941">
+          <img decoding="async" loading="lazy" src="assets/parent-hand.webp" alt="家长手持手机查看童梦引航的行程概览，界面显示预计抵达时间" width="1672" height="941">
           <div class="hand-display" inert aria-hidden="true"></div>
         </div>
         <div class="hand-copy">
