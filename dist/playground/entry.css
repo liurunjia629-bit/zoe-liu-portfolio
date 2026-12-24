@@ -4,11 +4,13 @@
 }
 .play-heading,.entry-label{display:flex;justify-content:space-between;align-items:center}
 .play-heading,.play-entries{max-width:1650px;margin:auto}
-.play-heading{margin:clamp(40px,6svh,96px) auto clamp(40px,7svh,110px);align-items:flex-end}
+.play-heading{margin:clamp(38px,5svh,90px) auto clamp(30px,5svh,84px);align-items:flex-start;flex-direction:column;gap:clamp(14px,1.5vw,28px)}
 .play-heading h2{font-size:min(10vw,178px);letter-spacing:-.087em;line-height:.96;padding-right:.05em}
 .play-heading h2 span{display:inline-block;vertical-align:top;font-size:.55em;color:#4358ed;margin-left:.16em;line-height:1.16;transition:transform .72s cubic-bezier(.22,.65,.18,1)}
-.play-heading p{font-size:clamp(14px,1.18vw,23px);line-height:1.65;margin:0 0 .1em;letter-spacing:.035em}
-.play-heading em{font:italic clamp(17px,1.66vw,31px)/1.4 Georgia,serif;letter-spacing:-.035em;display:block;color:#5a6c80}
+.play-heading p{font:italic clamp(21px,2.05vw,40px)/1.2 Georgia,serif;letter-spacing:-.032em;color:#485e79;margin:0 0 0 .13em}
+.play-tools{display:flex;align-items:center;gap:.85em;font-size:clamp(13px,1.1vw,21px);letter-spacing:-.01em;font-weight:600;margin-top:1.25em}
+.play-tools b{font-size:.9em;font-weight:400;color:#535a67;margin-left:.12em}
+.play-tools span+span{border-left:1px solid #24252a40;padding-left:.85em}
 .play-entries{border-top:1px solid #24252a36;padding-top:clamp(28px,3.2vw,56px)}
 .play-entry{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:6vw}
 .play-entry:last-child{grid-template-columns:1fr 1.45fr}
@@ -47,13 +49,13 @@
  .play-entry:hover .lab-seal{transform:rotate(2deg) scale(1.1)}
  #playground:has(.play-entry:hover) .play-heading h2 span{transform:rotate(135deg)}
 }
-@media(min-width:761px) and (max-width:990px){.site-nav nav{gap:20px}.play-heading p{font-size:13px}}
+@media(min-width:761px) and (max-width:990px){.site-nav nav{gap:20px}}
 @media(max-width:760px){
  .site-nav{padding:0 4%}.site-nav nav{font-size:clamp(10px,2.8vw,13px);gap:clamp(9px,3vw,20px);white-space:nowrap}.nav-year{display:none}
  #playground{padding:28px 6% 58px}
- .play-heading{align-items:flex-start;flex-direction:column;gap:20px;margin:40px 0 29px}
+ .play-heading{margin:40px 0 29px}
  .play-heading h2{font-size:15.9vw}
- .play-heading p{font-size:13px}.play-heading em{font-size:17px}
+ .play-heading p{font-size:clamp(19px,5.4vw,26px)}.play-tools{margin-top:12px}
  .play-entries{padding-top:25px}
  .play-entry,.play-entry:last-child{grid-template-columns:minmax(0,1fr);gap:19px}
  .play-entry:last-child .lab{order:0}

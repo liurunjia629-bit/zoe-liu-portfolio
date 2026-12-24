@@ -39,7 +39,7 @@ async function choose(n,force=false){
   by('kind').textContent=o.category.toUpperCase()
   by('title').textContent=o.title
   by('story').textContent=o.text
-  by('credit').textContent=shoe?'安踏全球运动装备创新大赛 · 羽毛球鞋':'RHINO  /  KEYSHOT    ·    造型练习'
+  by('credit').textContent=shoe?'安踏全球运动装备创新大赛 · 羽毛球鞋':'Rhino 建模　·　KeyShot 渲染'
   by('open-text').textContent=shoe?'渲染与爆炸图':'KeyShot 渲染图'
   labels=shoe?['主视觉','中底与外底','足弓碳板','配色','设计说明']:['KeyShot']
   if(!reduce.matches)by('label').animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:530,easing:'cubic-bezier(.2,.7,.2,1)'})
