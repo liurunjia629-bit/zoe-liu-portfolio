@@ -1,0 +1,79 @@
+/* Design reviews sit within each project's own type and colour system. */
+/* Long jumps should skip over offscreen media without triggering each lazy-load on the way. */
+html:has(#reflection:target){scroll-behavior:auto}
+.review-jump{white-space:nowrap}
+header nav a.review-jump>span{display:inline;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit}
+.review-return{
+  display:inline-block;margin-top:1.5rem;padding:6px 0;border-bottom:1px solid currentColor;
+  color:inherit;font-size:14px;font-weight:600;transition:color .2s ease;
+}
+.review-return:hover,.review-return:focus-visible{color:var(--review-ink,#336248)}
+.design-review{padding:clamp(74px,8.4vw,148px) 6%}
+.waiting-review{--review-ink:#974035;background:#f5e6df}
+.secret-review{--review-ink:#93481e;padding-inline:var(--side);background:#faf7f3}
+.vision-review{--review-ink:#365870;background:#e7edef}
+.review-grid{
+  width:100%;max-width:1320px;margin:auto;display:grid;align-items:start;
+  grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:9%;
+}
+.review-label{display:flex;align-items:center;gap:18px;color:var(--review-ink);font-size:12px;letter-spacing:.16em;font-weight:600}
+.review-label span{letter-spacing:.08em;font-weight:500}
+.review-label:before{content:"";width:30px;height:2px;background:currentColor}
+.waiting-review .review-label:before{width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.secret-review .review-label:before{width:14px;height:12px;clip-path:polygon(50% 0,100% 100%,0 100%);background:var(--accent)}
+.review-intro h2{
+  margin:clamp(24px,2.4vw,40px) 0 20px;font-size:clamp(30px,3.88vw,58px);
+  line-height:1.22;letter-spacing:-.05em;text-wrap:balance;
+}
+.review-grid p{margin:0;line-height:1.92;font-size:clamp(15px,1.17vw,18px);color:inherit;opacity:.82}
+.review-images{margin-top:32px;display:flex;gap:12px;align-items:stretch}
+.review-images img{display:block;min-width:0;width:100%;aspect-ratio:2.25;object-fit:cover;border-radius:14px}
+.secret-review .review-images img{object-fit:contain;aspect-ratio:1.7}
+.case-page section#reflection{scroll-margin-top:0}
+#reflection .reflection h3{text-wrap:balance}
+#reflection .reflection p{color:#495546}
+.waiting-review .review-images img{width:calc(50% - 6px);aspect-ratio:1.12;border-radius:5px}
+.vision-review .review-images img{object-fit:contain;mix-blend-mode:multiply;aspect-ratio:2.1}
+.review-entry{border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding-block:22px 34px}
+.review-entry h3{font-size:clamp(18px,1.65vw,26px);line-height:1.4;letter-spacing:-.025em;margin:0 0 12px}
+.review-entry h3 span{display:inline-block;margin-right:18px;color:var(--review-ink);font:italic 1em/1 Georgia,serif}
+.review-entry:last-of-type{padding-bottom:0}
+#reflection.outcome .case-lead+.case-lead{margin-top:14px}
+#reflection .principles p{color:#525952}
+#reflection .cards p,#reflection .section-heading>p{color:#495546}
+@media(max-width:1140px) and (min-width:901px){
+  .mast nav:has(.review-jump){gap:1.8vw;font-size:13px;left:52%}
+}
+@media(max-width:1000px) and (min-width:801px){
+  header:has(.source) nav{gap:1.8vw;font-size:13px}
+}
+@media(max-width:850px){
+  .review-grid{grid-template-columns:minmax(0,1fr);gap:42px}
+  .review-images{margin-top:24px}
+  .review-intro h2{font-size:clamp(27px,7.7vw,46px)}
+  .review-entry{padding-block:19px 28px}
+  .design-review{padding-block:62px}
+  .review-label{font-size:11px;gap:12px}
+  header:has(.nav-try) nav{gap:2vw}
+}
+@media(max-width:800px){
+  header:has(.source) nav{display:flex;font-size:12px}
+  header:has(.source) nav a:not(.review-jump){display:none}
+}
+@media(max-width:600px){
+  header:has(.nav-try) nav{display:flex;font-size:11px}
+  header:has(.nav-try) nav a:not(.review-jump){display:none}
+  .hero-nav:has(.review-jump) a{padding-inline:1.1vw}
+  .topbar nav:has(.review-jump),.nav nav:has(.review-jump){gap:2.8vw;white-space:nowrap}
+}
+@media(max-width:420px){
+  #reflection .reflection h3{font-size:clamp(18px,5.55vw,23px)}
+  header nav a.review-jump>span,.hero-nav .review-jump span{display:none}
+  .topbar nav:has(.review-jump),.nav nav:has(.review-jump){gap:2.3vw;font-size:11px}
+  header:has(.source) .source{padding-inline:9px}
+}
+@media(max-width:365px){
+  header:has(.source) .brand span{display:none}
+  .hero-nav:has(.review-jump){left:7px;right:7px}
+  .hero-nav:has(.review-jump) a{padding-inline:2px}
+}

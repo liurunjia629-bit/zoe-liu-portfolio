@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#edf2f8"><link rel="icon" href="assets/mark.svg">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="mini.css">
 <script defer src="app.js"></script><script defer src="lighting.js"></script><script defer src="assets/offline.js"></script><script defer src="mini.js"></script>
+<link rel="stylesheet" href="../reflection.css?v=1">
 </head><body>
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
@@ -16,7 +17,8 @@
 <a class="skip" href="#insight">跳至设计洞察</a>
 <header class="mast">
 <a class="brand" href="../index.html#work" aria-label="返回 Zoe Liu 作品集"><b>ZL<sup>®</sup></b><span>↖ 返回作品集</span></a>
-<nav id="nav" aria-label="项目章节"><a href="#overview" aria-current="location">项目概览</a><a href="#insight">设计洞察</a><a href="#design">产品设计</a><a href="#motion">运行方式</a><a href="#experience">UI 设计</a><a href="#demo">交互体验</a></nav>
+<nav id="nav" aria-label="项目章节"><a href="#overview" aria-current="location">项目概览</a><a href="#insight">设计洞察</a><a href="#design">产品设计</a><a href="#motion">运行方式</a><a href="#experience">UI 设计</a><a href="#demo">交互体验</a><a class="review-jump" href="#reflection"><span>设计</span>回顾</a>
+</nav>
 <a class="contact" href="mailto:liurunjia09@163.com">联系我<svg class="ne"><use href="#arrow"/></svg></a>
 <button class="menu" aria-expanded="false" aria-controls="nav" aria-label="章节导航"><i></i><i></i></button><div id="read"></div>
 </header>
@@ -150,7 +152,16 @@
  <p class="fine">交互原型　/　扫码、账号与设备均为本地模拟，无需摄像头。计时每秒代表 1 分钟。也可以点选 B 排，试试同排有人使用时的提醒。</p>
  </div>
  <div class="demo-device"><div id="msPhone" class="phone"><div class="ms-window" id="msScreen"></div></div></div></div></div></section>
-<section class="wrap next"><div class="kicker">NEXT TEST</div><div class="split"><h3>降下之后，真的更自在吗？</h3><p>下一步，我想让两位同事分别坐在罩内和邻座，交换角色体验一次午休。先看罩内的人会不会觉得更显眼，再问邻座何时会选择打断。最后让两个人同时呼叫同一排的罩，观察他们能否理解等待原因、找到结束入口。只有两边都感到自然，这个暂停键才有意义。</p></div></section>
+<section class="design-review secret-review" id="reflection" aria-labelledby="review-title">
+<div class="review-grid">
+<div class="review-intro"><div class="review-label">REFLECTION <span>设计回顾</span></div>
+<h2 id="review-title">罩子降下来，<br>休息会更显眼吗？</h2><p>共情地图里有个细节让我一直惦记着。一位员工做完了当天的工作，起身时却被领导叫住，因为同事们还在加班。换到我设计的工位上，这样的目光会消失吗？</p>
+<div class="review-images"><img loading="lazy" decoding="async" src="assets/ms/office.webp" alt="从邻座看降下的半透明罩体与同排工位"></div></div>
+<div class="review-body">
+<div class="review-entry"><h3><span>01</span>从邻座再看一次</h3><p>坐在里面，雾面罩能挡住一部分视线。换到邻座，沿轨道移动的罩子却可能吸引整排人回头。想安静一会儿的人，愿意这样宣布自己的午休吗？</p></div>
+<div class="review-entry"><h3><span>02</span>把呼叫和降下分开</h3><p>同排的三个人共用一只罩子。等它空出来，申请人也许已经开始讨论了。于是我让小程序只发提醒，等本人再次核对工位和桌面、确认呼叫，罩子才会动。</p></div>
+<div class="review-entry"><h3><span>03</span>两位同事，交换座位</h3><p>我想请两人轮流坐到罩内和邻座，记下什么时候觉得自己被注视、什么时候会打断对方。再让两人同时呼叫，看看他们能否说清谁在等、怎样提前结束。</p></div>
+<a class="review-return" href="#demo">试着呼叫隐私罩 ↑</a></div></div></section>
 </main>
 <footer><div><img src="assets/mark.svg" alt=""><b>MAGIC SECRET</b></div><span>产品与交互设计　/　刘润佳 Zoe Liu</span><a href="../index.html#work">↖ 返回作品集</a><a href="#overview">返回顶部<svg class="up"><use href="#arrow"/></svg></a></footer>
 </body></html>

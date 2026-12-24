@@ -9,15 +9,14 @@
 }
 .work-section .section-top{align-items:center}
 .folder-stage{
-  position:relative;margin:0 auto;isolation:isolate;
+  position:relative;margin:14px auto 0;isolation:isolate;
   width:min(100%,1380px,157svh);
-  height:clamp(590px,calc(100svh - 114px),960px);
+  height:clamp(650px,calc(100svh - 122px),1060px);
   container-type:size;
 }
-.work-title{position:absolute;z-index:4;left:50%;top:43%;width:max-content;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
-.work-title h2{font:700 min(13.4cqw,21cqh)/1 Arial,sans-serif;letter-spacing:-.087em;padding-right:.08em}
+.work-title{position:absolute;z-index:4;left:50%;top:46%;width:max-content;transform:translate(-50%,-50%);text-align:center;pointer-events:none}
+.work-title h2{font:700 min(11.6cqw,13cqh)/1 Arial,sans-serif;letter-spacing:-.087em;padding-right:.08em}
 .work-title em{position:absolute;left:7%;top:-.71em;font:italic .57em/1 Georgia,serif;letter-spacing:-.065em;color:#7a9eb5}
-.work-title p{position:absolute;left:0;width:100%;top:calc(50% + 25.7cqh);font:italic clamp(17px,2.6cqh,30px)/1.2 Georgia,serif;letter-spacing:-.025em}
 .big-folder,.folder-shape{
   --rad:8% / 11%;isolation:isolate;
   border:0;border-radius:var(--rad);padding:0;
@@ -35,8 +34,8 @@
   transition:transform .33s;transform-origin:50% 100%;
 }
 .big-folder{
-  display:block;position:absolute;left:50%;top:56.2%;transform:translate(-50%,-50%);
-  width:min(28cqw,42cqh);height:21cqh;z-index:2;
+  display:block;position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);
+  width:min(26cqw,32cqh);height:16.5cqh;z-index:2;
   box-shadow:0 24px 35px -18px #42698854,inset 0 2px 3px #ffffff8a;
   transition:scale .36s;transform-origin:0 0;touch-action:manipulation;
 }
@@ -48,17 +47,29 @@
 .big-folder:active{scale:.98}
 .project-grid{position:absolute;inset:0;pointer-events:none}
 .project-folder{
-  position:absolute;left:var(--x);top:var(--y);width:21%;transform:translate(-50%,-50%);
+  position:absolute;left:var(--x);top:var(--y);width:23%;transform:translate(-50%,-50%);
   pointer-events:auto;text-align:center;z-index:3;touch-action:pan-y pinch-zoom;
-  --w:min(14.5cqw,21.3cqh);--photo:-4deg;
+  --w:min(13cqw,13.9cqh);--photo:-4deg;
 }
 .project-folder:before{content:"";position:absolute;inset:-22% 0 0}
-.project-folder.connect{--x:25%;--y:16%;--lean:-5deg}
-.project-folder.huiqiao{--x:75%;--y:16%;--lean:4deg;--photo:5deg}
-.project-folder.futurevision{--x:11%;--y:51%;--lean:-5deg;--photo:3deg}
-.project-folder.food{--x:89%;--y:51%;--lean:5deg}
-.project-folder.waiting{--x:25%;--y:84%;--lean:4deg;--photo:4deg}
-.project-folder.dream{--x:75%;--y:84%;--lean:-4deg}
+.tier-label{
+  position:absolute;top:1%;width:100%;display:flex;align-items:center;justify-content:center;
+  gap:1.1em;transform:translateY(-50%);font:italic clamp(20px,3.15cqh,34px)/1 Georgia,serif;
+  letter-spacing:-.038em;
+}
+.tier-label::before,.tier-label::after{content:"";height:1px;background:#30201e33;flex:1}
+.more .tier-label{top:69%}
+.featured .project-folder{--y:20.8%;--w:min(17.4cqw,18cqh);width:28%}
+.more .project-folder{--y:86.5%}
+.project-folder.waiting{--x:19%;--lean:-5deg;--photo:3deg}
+.project-folder.connect{--x:50%;--lean:3deg}
+.project-folder.food{--x:81%;--lean:5deg}
+.project-folder.magic{--x:13%;--lean:-4deg;--photo:-2deg}
+.project-folder.magic img{object-position:66% 45%}
+.project-folder.dream{--x:37.7%;--lean:4deg}
+.project-folder.huiqiao{--x:62.3%;--lean:-5deg;--photo:5deg}
+.project-folder.futurevision{--x:87%;--lean:5deg;--photo:3deg}
+
 .project-file{
   pointer-events:none;
   transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--mag,1));
@@ -80,62 +91,47 @@
 .project-folder h3{font-size:clamp(13px,min(1.42cqw,1.98cqh),20px);font-weight:500;letter-spacing:-.02em;line-height:1.35;margin:clamp(12px,1.95cqh,24px) 0 0}
 .project-folder p{font-size:clamp(11px,min(1.1cqw,1.52cqh),15px);line-height:1.4;margin:5px 0 0;color:#776960}
 .work-note{text-align:center;color:#72625b;font-size:14px;margin-top:6px}
-@media(max-aspect-ratio:11/10),(max-width:870px){
- .folder-stage{height:clamp(655px,106vw,950px)}
- .work-title h2{font-size:13.3cqw}
- .work-title p{top:calc(50% + 12cqh + 11.5cqw + 15px)}
- .big-folder{width:32cqw;height:23cqw;top:55%}
- .project-folder{--w:16cqw;width:23%}
- .project-folder:is(.connect,.huiqiao){--y:17%}
- .project-folder:is(.waiting,.dream){--y:82%}
- .project-folder h3{font-size:clamp(12px,1.66cqw,16px)}
- .project-folder p{font-size:clamp(10px,1.42cqw,14px)}
+.featured h3{font-weight:600;font-size:clamp(15px,min(1.9cqw,2.32cqh),24px)}
+.project-folder p{letter-spacing:.06em}
+.featured p{font-size:clamp(12px,min(1.3cqw,1.65cqh),16px)}
+.work-section .work-note{font-size:12px;letter-spacing:.04em}
+@media(max-width:960px){
+ .folder-stage{height:clamp(700px,94vw,840px)}
+ .work-title h2{font-size:13cqw}
+ .big-folder{width:30cqw;height:17cqw}
+ .big-folder span{font-size:clamp(8px,1.25cqw,10px)}
+ .more .project-folder{--w:14.5cqw}
+ .project-folder h3{font-size:clamp(12px,1.75cqw,16px)}
+ .featured h3{font-size:clamp(14px,2cqw,18px)}
 }
 @media(max-width:680px){
  .work-section{padding:25px 4% 20px}
  .work-section .section-top{font-size:10px}
- .folder-stage{height:clamp(620px,calc(100svh - 102px),860px)}
- .project-folder{--w:min(24cqw,15.8cqh);width:36%}
- .project-folder:is(.connect,.huiqiao){--y:13.8%}
- .project-folder:is(.waiting,.dream){--y:87%}
- .project-folder:is(.connect,.waiting){--x:26%}
- .project-folder:is(.huiqiao,.dream){--x:74%}
- .project-folder:is(.futurevision,.food){--y:58%;width:27%}
- .project-folder.futurevision{--x:13%}
- .project-folder.food{--x:87%}
- .project-folder h3{font-size:clamp(11px,2.94cqw,14px);margin-top:12px;line-height:1.35;text-wrap:balance}
- .project-folder p{font-size:clamp(10px,2.6cqw,12px);margin-top:3px;text-wrap:balance}
- .work-title{top:34.8%}
- .work-title h2{font-size:min(18cqw,12.5cqh)}
- .work-title p{top:calc(50% + 31cqh);font-size:clamp(15px,3.8vw,19px)}
- .work-title em{left:0}
- .big-folder{width:min(39cqw,25cqh);top:47%;height:min(29cqw,17cqh)}
- .big-folder span{font-size:clamp(7px,1.85cqw,10px);letter-spacing:.03em}
+ .folder-stage{margin-top:26px;height:clamp(722px,max(129vw,calc(100svh - 127px)),910px)}
+ .tier-label{top:0;font-size:clamp(20px,4.6cqw,25px);gap:.8em}
+ .featured .project-folder{--y:17%;--w:min(24cqw,14.5cqh);width:33%}
+ .project-folder.waiting{--x:16.7%}
+ .project-folder.food{--x:83.3%}
+ .project-folder h3{font-size:clamp(12px,3.16cqw,16px);margin-top:11px;line-height:1.3;text-wrap:balance}
+ .featured h3{font-size:clamp(12px,3.32cqw,17px)}
+ .project-folder p{font-size:clamp(10px,2.8cqw,13px);margin-top:4px;letter-spacing:0}
+ .featured h3 .divider{display:block;font-size:0}
+ .work-title{top:36.5%}
+ .work-title h2{font-size:min(17cqw,10cqh)}
+ .big-folder{width:min(42cqw,25cqh);top:46.5%;height:min(28cqw,14.5cqh)}
+ .big-folder span{font-size:clamp(7px,1.95cqw,10px);letter-spacing:.03em}
  .big-folder svg{right:-7%}
- .work-note{margin:4px 0 0;font-size:13px}
+ .more .tier-label{top:59.5%}
+ .more .project-folder{--w:min(21cqw,11cqh);width:47%;--y:71.9%}
+ .more .project-folder:is(.huiqiao,.futurevision){--y:91%}
+ .project-folder:is(.huiqiao,.magic){--x:26%}
+ .project-folder:is(.futurevision,.dream){--x:74%}
+ .work-section .work-note{margin:13px 0 0;font-size:11px}
 }
-@media(max-width:405px){
- .project-folder:is(.futurevision,.food) h3{font-size:11px}
- .project-folder:is(.futurevision,.food) p{display:none}
- .project-folder h3 .divider{display:block;font-size:0}
+@media(max-width:365px){
+ .more h3{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){
  .project-file,.big-folder,.folder-shape,.folder-shape img{transition:none}
  .project-folder:is(.highlight,:focus-visible) .folder-shape img{transform:none}
-}
-/* Seven projects */
-.project-folder.magic{--x:50%;--y:84%;--lean:2deg;--photo:-4deg}
-.project-folder.magic img{object-position:66% 45%}
-.project-folder.waiting{--x:22%}
-.project-folder.dream{--x:78%}
-.work-title p{top:calc(50% - 34cqh);font-size:clamp(14px,2.4cqh,25px)}
-@media(max-aspect-ratio:11/10),(max-width:870px){
- .project-folder.magic{--y:82%}
- .project-folder:is(.waiting,.dream,.magic){--w:min(15.5cqw,16cqh);--y:84%}
-}
-@media(max-width:680px){
- .project-folder:is(.waiting,.dream,.magic){--w:min(21cqw,14cqh);--y:86%;width:31.5%}
- .project-folder.waiting{--x:16.5%}
- .project-folder.dream{--x:83.5%}
- .work-title p{top:calc(50% + 31cqh);font-size:clamp(14px,3.8vw,18px)}
 }
